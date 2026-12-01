@@ -4,7 +4,7 @@ Sitio de *El héroe olvidado*, el proyecto sobre Genaro Berón de Astrada: los d
 
 ## Estado
 
-**Etapa 1 (presentación): prototipo navegable, sin publicar.** Inicio, Quién fue Genaro, Libros, El proyecto y Redes y contacto, con un teaser del animatic a lápiz.
+**Etapa 1 (presentación): publicada en GitHub Pages** (https://isaacdinamo-debug.github.io/beron-de-astrada-sitio/). Inicio, Quién fue Genaro, Libros, El proyecto, Redes y contacto y una página 404, con el avance del capítulo 1 subtitulado.
 
 - Brief de la etapa: [`docs/brief-etapa1.md`](docs/brief-etapa1.md) (versión para el navegador: `docs/brief-etapa1.html`).
 - Cómo publicarlo y conectar el dominio: [`docs/publicar.md`](docs/publicar.md).
@@ -40,11 +40,15 @@ Para regenerar la versión HTML del brief después de editar el `.md`: `npm run 
 | `scripts/build.mjs` | El script que arma el sitio: lee `content/` y escribe `dist/`. |
 | `infra/` | Workflow de publicación, desactivado hasta que se active. |
 
-En las páginas, `{{teaser}}`, `{{cronologia}}`, `{{libros}}`, `{{redes}}`, `{{suscripcion}}`, `{{contacto}}`, `{{accesos}}` y `{{portada}}` insertan piezas armadas con los datos JSON. Todo lo que dice `TODO` falta completarlo.
+En las páginas, `{{teaser}}`, `{{cronologia}}`, `{{libros}}`, `{{redes}}`, `{{suscripcion}}`, `{{contacto}}`, `{{equipo}}`, `{{accesos}}` y `{{portada}}` insertan piezas armadas con los datos JSON.
+
+**Lo que no está listo no se muestra.** Un dato vacío en `content/sitio.json` o `content/libros.json` oculta su pieza o la reemplaza por un texto amable, y al cargarlo aparece solo: las redes (`redes[].url`), la suscripción (`suscripcion.action` y `servicio`), el correo (`contacto.correo`), el equipo (`equipo`: lista de `{ nombre, rol, foto, fotoAlt }`) y las tiendas (`compra[].url`, por ejemplo Kindle). Cuando haya dominio propio, cambiá `urlPublica` (la usan las vistas previas al compartir) y poné `indexar` en `true` para que los buscadores lo indexen.
+
+La imagen para compartir (`public/img/compartir.jpg`, 1200×630) sale de la portada de Pago Largo.
 
 ## Publicación automática
 
-Está preparada y **sin conectar**. Recomendado: Cloudflare Pages conectado al repo (gratis con repos privados), con `node scripts/build.mjs` como comando y `dist` como carpeta. Desde entonces, cada `git push` a `main` publica solo. Detalle en `docs/publicar.md`.
+Cada `git push` a `main` publica solo en GitHub Pages con `.github/workflows/pages.yml` (`node scripts/build.mjs` y la carpeta `dist`). Detalle en `docs/publicar.md`.
 
 ## Materiales de base
 

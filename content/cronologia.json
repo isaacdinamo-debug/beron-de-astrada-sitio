@@ -4,7 +4,7 @@
     "discutido": "Discutido: las fuentes no coinciden; se muestran las versiones.",
     "sin-cotejar": "Citado sin cotejar: aparece en una fuente que todavía no se contrastó."
   },
-  "nota": "Base: dossier del proyecto (23/11/2026) y cronología verificada (24/11/2026). Todavía no se consultaron fuentes primarias (Gómez, Mantilla, Palma, Beverina, Ferré, Castello).",
+  "nota": "Esta línea de tiempo se apoya en fuentes secundarias: historiadores, el Instituto Histórico de la Legislatura de Corrientes y prensa. El trabajo sigue: vamos a sumar las fuentes primarias y la bibliografía clásica (Gómez, Mantilla, Palma, Beverina, Ferré, Castello) y a actualizar cada dato cuando las cotejemos.",
   "hechos": [
     {
       "fecha": "1804 (o 1801)",
@@ -46,25 +46,25 @@
       "fecha": "1838",
       "hecho": "Reforma la Constitución provincial de 1821 y abre los puertos. Al principio contemporiza con Rosas.",
       "estado": "respaldado",
-      "fuente": "Fuentes secundarias reunidas en el dossier del proyecto; sin cotejo con documentos primarios."
+      "fuente": "Fuentes secundarias reunidas por el proyecto; todavía sin cotejar con documentos de época."
     },
     {
       "fecha": "28 y 31 de diciembre de 1838",
       "hecho": "Corrientes se pronuncia contra Rosas (28). Tratado con Rivera, firmado en Montevideo (31).",
       "estado": "respaldado",
-      "fuente": "Fuentes secundarias reunidas en el dossier del proyecto."
+      "fuente": "Fuentes secundarias reunidas por el proyecto."
     },
     {
       "fecha": "28 de febrero de 1839",
       "hecho": "Decreto de guerra contra las personas de Rosas y de Echagüe.",
       "estado": "respaldado",
-      "fuente": "Fuentes secundarias reunidas en el dossier. El tomo 2 menciona solo a Rosas; el decreto nombra a los dos."
+      "fuente": "Fuentes secundarias reunidas por el proyecto. El tomo 2 menciona solo a Rosas; el decreto nombra a los dos."
     },
     {
       "fecha": "31 de marzo de 1839",
       "hecho": "Batalla de Pago Largo: unos 5.000 correntinos contra unos 6.000 hombres de Echagüe. Berón muere en el campo de batalla, con su caballo boleado.",
       "estado": "respaldado",
-      "fuente": "Fuentes secundarias reunidas en el dossier. El número de lanzazos es discutido: 17 (Infobae) o 18 (tomo 2)."
+      "fuente": "Fuentes secundarias reunidas por el proyecto. El número de lanzazos es discutido: 17 (Infobae) o 18 (tomo 2)."
     },
     {
       "fecha": "Después de la batalla",
@@ -76,13 +76,13 @@
       "fecha": "Abril–agosto de 1839",
       "hecho": "Tratado de Curuzú Cuatiá (20 de abril). Secuestro de sus bienes y edicto (12 y 13 de agosto).",
       "estado": "respaldado",
-      "fuente": "Fuentes secundarias reunidas en el dossier del proyecto."
+      "fuente": "Fuentes secundarias reunidas por el proyecto."
     },
     {
       "fecha": "1939 y 1946",
       "hecho": "Sus restos se trasladan a la Catedral de Corrientes (1939). El decreto 2.232 de 1946 declara su tumba Sepulcro Histórico Nacional.",
       "estado": "respaldado",
-      "fuente": "Fuentes secundarias reunidas en el dossier. Corrige a los tomos, que dicen que quedó «sin tumba»."
+      "fuente": "Fuentes secundarias reunidas por el proyecto. Corrige a los tomos, que dicen que quedó «sin tumba»."
     }
   ]
 }

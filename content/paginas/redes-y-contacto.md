@@ -1,9 +1,10 @@
 ---
 titulo: Redes y contacto
 archivo: redes-y-contacto.html
-descripcion: Seguí el proyecto en YouTube, Instagram y Facebook, suscribite a los estrenos y escribinos.
+descripcion: Cómo seguir «El héroe olvidado» y la serie «La decisión de Genaro», enterarte de los estrenos y escribirnos.
 portada: img/muelle-carta.jpg
-portadaAlt: Ilustración a lápiz: un mensajero camina por el muelle con una carta en la mano, hacia una embarcación.
+portadaAlt: Dibujo a lápiz: un mensajero camina por el muelle con una carta en la mano, hacia una embarcación.
+portadaFoco: center 40%
 ---
 
 {{portada}}
@@ -14,7 +15,7 @@ portadaAlt: Ilustración a lápiz: un mensajero camina por el muelle con una car
 
 {{redes}}
 
-## Suscribite a los estrenos
+## Estrenos de la serie
 
 {{suscripcion}}
 

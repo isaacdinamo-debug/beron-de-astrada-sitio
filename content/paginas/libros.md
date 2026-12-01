@@ -1,13 +1,13 @@
 ---
 titulo: Libros
 archivo: libros.html
-descripcion: Los dos tomos de «El héroe olvidado»: autores, año, ISBN, sinopsis y dónde comprarlos.
+descripcion: Los dos tomos de «El héroe olvidado», la vida de Genaro Berón de Astrada en novela histórica: sinopsis, ficha y dónde conseguirlos.
 ---
 
 <p class="volanta">Los libros</p>
 
 # El héroe olvidado, en dos tomos
 
-Los dos tomos cuentan la vida de Genaro a través de una familia correntina que conversa sobre él. Son novelas históricas pensadas para adolescentes y jóvenes, y son la base narrativa de este proyecto. Sus autores trabajan con nosotros.
+Dos novelas históricas para adolescentes y jóvenes, y para cualquiera que quiera conocer a Genaro. Cuentan su vida con diálogos y escenas recreadas, sobre una base de investigación, y son el corazón narrativo de este proyecto. Sus autores lo acompañan desde el primer día.
 
 {{libros}}

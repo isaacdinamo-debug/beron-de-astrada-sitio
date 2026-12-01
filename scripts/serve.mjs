@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const dist = join(fileURLToPath(new URL('..', import.meta.url)), 'dist');
 const puerto = Number(process.env.PORT || 8080);
-const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.json': 'application/json', '.vtt': 'text/vtt; charset=utf-8' };
 
 createServer(async (req, res) => {
   let ruta = normalize(decodeURIComponent(req.url.split('?')[0])).replace(/^(\.\.[/\\])+/, '');

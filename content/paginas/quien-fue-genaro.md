@@ -3,8 +3,8 @@ titulo: Quién fue Genaro
 archivo: quien-fue-genaro.html
 descripcion: Biografía breve y línea de tiempo de Genaro Berón de Astrada, con la fuente o el estado de cada dato.
 portada: img/pago-largo-arenga.jpg
-portadaAlt: Ilustración a lápiz: Genaro, sable en alto y montado en su caballo bayo, arenga a la caballería correntina en Pago Largo bajo un cielo de tormenta.
-portadaFoco: center top
+portadaAlt: Dibujo a lápiz: Genaro, sable en alto y montado en su caballo bayo, arenga a la caballería correntina en Pago Largo bajo un cielo de tormenta.
+portadaFoco: center 20%
 ---
 
 {{portada}}
@@ -17,7 +17,7 @@ Genaro Berón de Astrada gobernó Corrientes entre fines de 1837 y 1839 y murió
 
 ## Origen
 
-Nació en Corrientes. La fecha más citada es el 19 de septiembre de 1804, pero hay fuentes que dan 1801. Nadie del proyecto vio todavía el acta de bautismo, y las edades que dan los propios relatos coinciden mejor con 1804; por eso lo presentamos como un dato discutido. Fue hijo de Juan Vicente Verón de Astrada y de María Paula Camelo, y tuvo tres hermanas: Bernarda, Margarita y Bárbara.
+Nació en Corrientes. La fecha más citada es el 19 de septiembre de 1804, pero hay fuentes que dan 1801. Todavía no pudimos ver el acta de bautismo, y las edades que dan los propios relatos coinciden mejor con 1804; por eso lo presentamos como un dato discutido. Fue hijo de Juan Vicente Verón de Astrada y de María Paula Camelo, y tuvo tres hermanas: Bernarda, Margarita y Bárbara.
 
 ## Militar
 
@@ -50,5 +50,5 @@ Según la tradición recogida por varias fuentes, esa noche un cura y sus herman
 - **Cada dato lleva su fuente o su estado.** Marcamos qué está respaldado, qué se discute y qué todavía no cotejamos. Cuando los libros chocan con otras fuentes (por ejemplo, la fecha de nacimiento o la tumba), lo decimos.
 - **La serie recrea.** En «La decisión de Genaro» hay diálogos imaginados y personajes compuestos. Cada capítulo va a tener su propia página de «qué es historia y qué es ficción».
 - **Las imágenes son ilustraciones.** Los dibujos a lápiz se hicieron para la serie. No son retratos de época ni documentos de archivo: de Genaro no tenemos iconografía comprobada que podamos mostrar como tal.
-- **Las correcciones suman.** Si tenés un dato, una fuente o una corrección, [escribinos](redes-y-contacto.html#contacto).
+- **Las correcciones suman.** Si tenés un dato, una fuente o una corrección, nos interesa. Mirá cómo [contactarnos](redes-y-contacto.html#contacto).
 :::

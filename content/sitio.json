@@ -3,9 +3,12 @@
   "indexar": false,
   "bajada": "Genaro Berón de Astrada y la Corrientes que eligió",
   "serie": "La decisión de Genaro",
+  "urlPublica": "https://isaacdinamo-debug.github.io/beron-de-astrada-sitio/",
   "dominio": "https://elheroeolvidado.com.ar",
-  "dominioNota": "Dominio provisorio: todavía no está registrado.",
-  "descripcion": "La historia de Genaro Berón de Astrada, gobernador de Corrientes, contada con rigor y con emoción: libros, serie audiovisual y fuentes.",
+  "descripcion": "La historia de Genaro Berón de Astrada, el gobernador correntino que murió en Pago Largo en 1839: los libros, la serie «La decisión de Genaro» y las fuentes, a la vista.",
+  "imagenCompartir": "img/compartir.jpg",
+  "imagenCompartirAlt": "Dibujo a lápiz de Genaro Berón de Astrada a caballo, con el sable en alto, frente a la caballería correntina en Pago Largo, con el título «El héroe olvidado».",
+  "colorTema": "#fbfaf6",
   "navegacion": [
     { "titulo": "Inicio", "archivo": "index.html" },
     { "titulo": "Quién fue Genaro", "archivo": "quien-fue-genaro.html" },
@@ -17,23 +20,27 @@
   "teaser": {
     "video": "media/teaser-cap1.mp4",
     "poster": "media/teaser-poster.jpg",
-    "titulo": "Teaser · Capítulo 1, «El hijo de la viuda»",
+    "titulo": "Avance del capítulo 1: «El hijo de la viuda»",
     "duracion": "0:42",
-    "descripcion": "Animatic a lápiz, fragmento de apertura: el campo de Pago Largo el 31 de marzo de 1839, humo en el horizonte, Genaro a caballo junto a un compañero y la caída de su caballo. Es un boceto de trabajo, no el capítulo terminado.",
-    "subtitulos": "TODO"
+    "descripcion": "Pago Largo, 31 de marzo de 1839. Humo en el horizonte, el ejército correntino deshecho y un gobernador que se niega a escapar. Así empieza la serie, contada con dibujos a lápiz.",
+    "subtitulos": "media/teaser-cap1.vtt"
   },
   "redes": [
-    { "nombre": "YouTube", "url": "TODO", "rol": "Donde van a vivir los capítulos, el detrás de escena y los Shorts." },
-    { "nombre": "Instagram", "url": "TODO", "rol": "Reels, carruseles de «historia y ficción» y novedades." },
-    { "nombre": "Facebook", "url": "TODO", "rol": "Estrenos, efemérides y la comunidad correntina." }
+    { "nombre": "YouTube", "url": "", "rol": "Los capítulos de la serie, el detrás de escena y los cortos." },
+    { "nombre": "Instagram", "url": "", "rol": "Historia y ficción en imágenes, y las novedades del proyecto." },
+    { "nombre": "Facebook", "url": "", "rol": "Estrenos, efemérides y la comunidad correntina." }
   ],
+  "redesProximamente": "Estamos preparando los canales del proyecto en YouTube, Instagram y Facebook. Cuando abran, los vas a encontrar acá.",
   "suscripcion": {
-    "servicio": "TODO",
-    "action": "TODO",
-    "texto": "Dejanos tu correo y te avisamos cuando se estrene cada capítulo. Un correo por estreno, nada más."
+    "servicio": "",
+    "action": "",
+    "texto": "Dejanos tu correo y te avisamos cuando se estrene cada capítulo. Un correo por estreno, nada más.",
+    "proximamente": "Próximamente: estrenos de la serie. El primer capítulo de «La decisión de Genaro» está en camino; muy pronto vas a poder anotarte para que te avisemos de cada estreno."
   },
   "contacto": {
-    "correo": "TODO",
-    "texto": "¿Sos docente, investigador, periodista o tenés un dato o una corrección? Escribinos."
-  }
+    "correo": "",
+    "texto": "¿Sos docente, investigador o periodista, o tenés un dato o una corrección sobre Genaro? Queremos saberlo.",
+    "sinCorreo": "Muy pronto vamos a publicar acá una dirección de correo para escribirnos."
+  },
+  "equipo": []
 }
