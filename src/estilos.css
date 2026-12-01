@@ -200,4 +200,30 @@ th { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; }
 blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid var(--celeste); }
 code { font-size: .9em; background: var(--papel-2); padding: 0 .25rem; }
 
+/* La serie */
+.capitulos { display: grid; gap: 3.5rem; margin: 2.5rem 0; }
+.capitulo + .capitulo { border-top: 1px solid var(--trazo); padding-top: 2.5rem; }
+.capitulo h2 { margin: .4rem 0 1rem; }
+.capitulo .volanta { margin-top: 0; }
+.video { margin: 0; }
+.video video, .destacado-poster img { width: 100%; aspect-ratio: 16 / 9; background: #111; border: 1px solid var(--grafito); }
+.video video::cue { font-family: var(--sans); background: rgba(0,0,0,.75); }
+.video figcaption { padding: .4rem 0 0; }
+.capitulo .historia-ficcion { margin: 1.5rem 0 0; }
+.capitulo .historia-ficcion h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.historia-ficcion ul { padding-left: 1.1rem; margin: 0 0 .6rem; font-size: .95rem; }
+.historia-ficcion li + li { margin-top: .4rem; }
+.creditos { margin-top: 3rem; }
+.destacado-serie { margin: 3rem 0; }
+.destacado-serie h2 { margin: .4rem 0 1rem; }
+.destacado-serie .volanta { margin-top: 0; }
+.destacado-poster { display: block; position: relative; }
+.destacado-poster .play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.2rem; height: 4.2rem; border-radius: 50%;
+  display: grid; place-items: center; padding-left: .3rem; font-size: 1.6rem; color: var(--papel); background: rgba(38,38,38,.82); border: 2px solid var(--papel);
+  transition: background .15s;
+}
+.destacado-poster:hover .play, .destacado-poster:focus-visible .play { background: var(--celeste-texto); }
+.destacado-serie .duracion { display: inline; margin-left: .4rem; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

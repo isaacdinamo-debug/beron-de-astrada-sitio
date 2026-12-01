@@ -17,7 +17,7 @@ En 1839 Corrientes decidió no callarse. Su gobernador, Genaro Berón de Astrada
 
 La contamos con los dos libros de *El héroe olvidado*, con una serie dibujada a lápiz y, siempre, con las fuentes a la vista: qué está documentado, qué se discute y qué es recreación.
 
-{{teaser}}
+{{destacadoSerie}}
 
 ## Para empezar
 

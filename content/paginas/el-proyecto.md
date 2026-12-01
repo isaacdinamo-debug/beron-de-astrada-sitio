@@ -28,6 +28,8 @@ Una épica correntina contada como un thriller político, en capítulos cortos. 
 - **Capítulo 1 · El hijo de la viuda.** Abre en Pago Largo y vuelve a la infancia de Genaro.
 - **Capítulo 2 · Lo que se reclama.** Una Corrientes sin dinero, una carta y una decisión.
 
+<p><a class="boton" href="la-serie.html">Ver los capítulos</a></p>
+
 {{teaser}}
 
 {{figuras lacre.jpg|Dibujo a lápiz: el lacre cae sobre una carta y el sello baja a cerrarla. cueros.jpg|Dibujo a lápiz: un galpón de cueros apilados junto al río.}}

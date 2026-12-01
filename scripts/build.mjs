@@ -16,6 +16,7 @@ const leerJSON = (ruta) => JSON.parse(readFileSync(join(raiz, ruta), 'utf8'));
 const sitio = leerJSON('content/sitio.json');
 const libros = leerJSON('content/libros.json');
 const cronologia = leerJSON('content/cronologia.json');
+const serie = leerJSON('content/serie.json');
 const css = readFileSync(join(raiz, 'src/estilos.css'), 'utf8');
 
 // Un dato vacío (o un «TODO» heredado) significa «todavía no está»: la pieza no se muestra
@@ -49,8 +50,62 @@ const piezas = {
 </section>`;
   },
 
+  // ---------- La serie (content/serie.json): sumar un capítulo es agregar un registro ----------
+
+  capitulos() {
+    const s = serie;
+    const caps = s.capitulos
+      .filter((c) => hay(c.video))
+      .map((c) => {
+        // Los subtítulos ya vienen dentro de la imagen: la pista aparte queda apagada (sin «default»).
+        const pista = hay(c.subtitulos)
+          ? `\n  <track kind="subtitles" src="${c.subtitulos}" srclang="es" label="Español (texto aparte)">`
+          : '';
+        const hf = (c.historiaFiccion || []).map((l) => `<li>${enLinea(escapar(l))}</li>`).join('');
+        return `<article class="capitulo" id="${escapar(c.id)}" aria-labelledby="${escapar(c.id)}-titulo">
+<p class="volanta">Capítulo ${c.numero} · ${escapar(c.duracion)}</p>
+<h2 id="${escapar(c.id)}-titulo">${escapar(c.titulo)}</h2>
+<figure class="video">
+<video controls preload="none" playsinline poster="${c.poster}" width="854" height="480" aria-describedby="${escapar(c.id)}-sinopsis">
+  <source src="${c.video}" type="video/mp4">${pista}
+  Tu navegador no puede reproducir este video. <a href="${c.video}">Descargalo</a>.
+</video>
+<figcaption><span class="duracion">${escapar(s.version)} · ${escapar(c.duracion)} · subtítulos en pantalla</span></figcaption>
+</figure>
+<p class="sinopsis" id="${escapar(c.id)}-sinopsis">${escapar(c.sinopsis)}</p>
+${hf ? `<aside class="recuadro historia-ficcion" aria-label="Historia y ficción en el capítulo ${c.numero}"><h3>Historia y ficción</h3><ul>${hf}</ul><p class="nota"><a href="${sitio.enlaceHistoriaFiccion}">Cómo separamos lo documentado de lo recreado</a></p></aside>` : ''}
+</article>`;
+      })
+      .join('\n');
+    const creditos = (s.creditos || [])
+      .map(([rol, quien]) => `<dt>${escapar(rol)}</dt><dd>${escapar(quien)}</dd>`)
+      .join('');
+    return `<div class="capitulos">${caps}</div>
+${creditos ? `<section class="creditos" aria-labelledby="creditos-titulo"><h2 id="creditos-titulo">Créditos</h2><dl class="ficha">${creditos}</dl></section>` : ''}`;
+  },
+
+  serieVersion() {
+    return `<p class="proximamente">${escapar(serie.versionTexto)}</p>`;
+  },
+
+  destacadoSerie() {
+    // En el Inicio: el primer capítulo publicado, con acceso a la página de la serie.
+    const c = serie.capitulos.find((x) => hay(x.video));
+    if (!c) return '';
+    const total = serie.capitulos.filter((x) => hay(x.video)).length;
+    return `<section class="destacado-serie" aria-labelledby="destacado-titulo">
+<p class="volanta">La serie · ${escapar(serie.version.toLowerCase())}</p>
+<h2 id="destacado-titulo">«${escapar(serie.titulo)}»</h2>
+<a class="destacado-poster" href="la-serie.html#${escapar(c.id)}"><img src="${c.poster}" alt="${escapar(c.posterAlt)}" width="854" height="480" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="sr">Ver el capítulo ${c.numero}: ${escapar(c.titulo)}</span></a>
+<p><strong>Capítulo ${c.numero} · ${escapar(c.titulo)}</strong> <span class="duracion">${escapar(c.duracion)}</span></p>
+<p>${escapar(c.sinopsis)}</p>
+<div class="botones"><a class="boton" href="la-serie.html#${escapar(c.id)}">Ver el capítulo ${c.numero}</a><a class="boton secundario" href="la-serie.html">${total > 1 ? `Los ${total} capítulos` : 'La serie'}</a></div>
+</section>`;
+  },
+
   accesos() {
     const textos = {
+      'la-serie.html': 'Los capítulos de «La decisión de Genaro», dibujados a lápiz.',
       'quien-fue-genaro.html': 'Su vida en breve, con la fuente de cada dato.',
       'libros.html': 'Los dos tomos de El héroe olvidado y dónde conseguirlos.',
       'el-proyecto.html': 'Quiénes somos y cómo nace la serie «La decisión de Genaro».',
@@ -168,7 +223,8 @@ function plantilla(pagina, cuerpo) {
   // Las vistas previas (WhatsApp, redes) necesitan direcciones absolutas.
   const urlBase = sitio.urlPublica.replace(/\/?$/, '/');
   const urlPagina = urlBase + (esInicio ? '' : pagina.archivo);
-  const imagen = urlBase + sitio.imagenCompartir;
+  const imagen = urlBase + (pagina.imagenCompartir || sitio.imagenCompartir);
+  const imagenAlt = pagina.imagenCompartirAlt || sitio.imagenCompartirAlt;
   // La 404 puede servirse desde cualquier ruta: fija su base según dónde esté publicado el sitio
   // (bajo /beron-de-astrada-sitio/ en GitHub Pages, o en la raíz con el dominio propio).
   const subcarpeta = new URL(urlBase).pathname;
@@ -202,12 +258,12 @@ ${sitio.indexar && !es404 ? `<link rel="canonical" href="${urlPagina}">` : `<met
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${escapar(sitio.imagenCompartirAlt)}">
+<meta property="og:image:alt" content="${escapar(imagenAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapar(esInicio ? sitio.nombre : pagina.titulo)}">
 <meta name="twitter:description" content="${escapar(descripcion)}">
 <meta name="twitter:image" content="${imagen}">
-<meta name="twitter:image:alt" content="${escapar(sitio.imagenCompartirAlt)}">
+<meta name="twitter:image:alt" content="${escapar(imagenAlt)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">

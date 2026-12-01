@@ -1,0 +1,45 @@
+{
+  "titulo": "La decisión de Genaro",
+  "presentacion": "Una épica correntina contada como un thriller político, en capítulos cortos. Genaro Berón de Astrada pasa de ser «el hijo de la viuda» a gobernar una provincia ahogada por el puerto de Buenos Aires, y llega a una decisión que lo lleva hasta Pago Largo.",
+  "version": "Versión storyboard animado",
+  "versionTexto": "Estos capítulos se ven en su versión storyboard animado: los dibujos a lápiz con los que armamos cada plano, ya con voces, música y subtítulos. Es la forma en que la serie fluye antes de la imagen final, y queremos compartirla desde ahora.",
+  "creditos": [
+    ["Basada en", "los dos tomos de «El héroe olvidado», de Orlando Ramón Barboza (tomo 1) y Orlando Ramón Barboza, Edgar Alberto Aranda, Héctor Ezequiel Barboza, Orlando Gabriel Barboza y Alfonzo Nicolás Rubianes Gravier (tomo 2)"],
+    ["Guion, dibujos y montaje", "equipo de «El héroe olvidado»"],
+    ["Producción", "El héroe olvidado · Corrientes, Argentina"]
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "id": "capitulo-1",
+      "titulo": "El hijo de la viuda",
+      "duracion": "6:09",
+      "video": "media/cap1-el-hijo-de-la-viuda.mp4",
+      "poster": "img/cap1-poster.jpg",
+      "posterAlt": "Dibujo a lápiz: Genaro, rodeado de lanzas en Pago Largo, levanta la vista al cielo.",
+      "subtitulos": "media/cap1-el-hijo-de-la-viuda.vtt",
+      "sinopsis": "Pago Largo, 1839. Rodeado, Genaro rechaza el caballo que le ofrecen para escapar. Casi treinta años antes, era un chico de siete años que veía salir los caballos de su padre hacia el ejército de Belgrano. La muerte repentina de su padre deja a la familia endeudada, y su madre, María Paula Camelo, enfrenta sola a los acreedores y un pleito de dos años y medio. En el barrio, a Genaro lo empiezan a llamar «el hijo de la viuda».",
+      "historiaFiccion": [
+        "Documentado en el tomo 1: el padre murió de golpe, sin testar y con deudas; un hijastro de la madre la demandó; el pleito duró dos años y medio, y a la viuda le dejaron un nicho con tres imágenes, ropa y algunos muebles. La frase de su carta al alcalde está transcripta en el libro.",
+        "Del tomo 2: la escena de Pago Largo y el diálogo con Silva, que el libro presenta como real sin dar la fuente para verificarla.",
+        "Recreación: los diálogos de la familia, la promesa de estudiar, la casa y los vecinos. La escena de los caballos para Belgrano está solo en el tomo 1, y la fecha de la muerte del padre (hacia 1811) se calcula por la edad de Genaro."
+      ]
+    },
+    {
+      "numero": 2,
+      "id": "capitulo-2",
+      "titulo": "Lo que se reclama",
+      "duracion": "7:18",
+      "video": "media/cap2-lo-que-se-reclama.mp4",
+      "poster": "img/cap2-poster.jpg",
+      "posterAlt": "Dibujo a lápiz: Genaro escribe de noche, a la luz de una vela, junto a una pila de papeles.",
+      "subtitulos": "media/cap2-lo-que-se-reclama.vtt",
+      "sinopsis": "Corrientes, 1838. Todo lo que la provincia vende tiene que pasar por la aduana de Buenos Aires, y la caja ya no alcanza para los sueldos. Genaro, ahora gobernador, todavía quiere pedir. Desde Santa Fe llega Manuel Leiva y Genaro le propone un remedio: un congreso y una constitución. Leiva se lo escribe a su gobernador, pero esa carta nunca llega a Santa Fe: termina en manos de Rosas. Sin aliados, Genaro decide que responda la Legislatura, en público y con el nombre de toda la provincia.",
+      "historiaFiccion": [
+        "Del tomo 2: el ahogo económico por el puerto de Buenos Aires, la misión de Leiva, la carta interceptada que llega a Rosas y la caída de Cullen. El libro atribuye la intercepción a gente de Juan Pablo López; otras cronologías, a Echagüe: por eso la partida no se identifica.",
+        "La respuesta de la Legislatura del 1 de diciembre de 1838 se cuenta con una paráfrasis: los tomos no traen su texto.",
+        "Recreación: los diálogos, la vendedora y el tesorero (personajes compuestos), la reunión con Ferré y el salón de Palermo, donde Rosas aparece solo de espaldas. Las lanzas del final anticipan la guerra; no son un hecho de 1838."
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@
   "colorTema": "#fbfaf6",
   "navegacion": [
     { "titulo": "Inicio", "archivo": "index.html" },
+    { "titulo": "La serie", "archivo": "la-serie.html" },
     { "titulo": "Quién fue Genaro", "archivo": "quien-fue-genaro.html" },
     { "titulo": "Libros", "archivo": "libros.html" },
     { "titulo": "El proyecto", "archivo": "el-proyecto.html" },
