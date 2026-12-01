@@ -2,8 +2,9 @@
 titulo: El proyecto
 archivo: el-proyecto.html
 descripcion: Quiénes somos, la serie «La decisión de Genaro» y los créditos de los libros.
-portada: img/soga-muelle.jpg
-portadaAlt: Ilustración a lápiz: una mano firme sostiene una soga atada a un poste del muelle, con el río de fondo.
+portada: img/puerto-entre-su-gente.jpg
+portadaAlt: Ilustración a lápiz: Genaro baja la barranca hacia el puerto de Corrientes y la gente le abre paso; detrás, la iglesia, el río y los barcos.
+portadaFoco: center top
 ---
 
 {{portada}}
