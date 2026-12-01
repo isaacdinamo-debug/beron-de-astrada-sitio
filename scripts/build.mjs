@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generador del sitio «El héroe olvidado». Sin dependencias: solo Node 18+.
+// Script que arma el sitio «El héroe olvidado». Sin dependencias: solo Node 18+.
 // Lee content/ (Markdown y JSON), arma las páginas y copia public/ en dist/.
 // Uso: node scripts/build.mjs            → construye dist/
 //      node scripts/build.mjs --brief    → además regenera docs/brief-etapa1.html
@@ -27,7 +27,7 @@ const marcaTodo = '<mark class="todo">TODO</mark>';
 const piezas = {
   portada(pagina) {
     if (!pagina.portada) return '';
-    return `<figure class="portada"><img src="${pagina.portada}" alt="${escapar(pagina.portadaAlt || '')}" width="1200" height="675" fetchpriority="high"><figcaption><span class="etiqueta-ia">Ilustración IA</span>Dibujo a lápiz del storyboard de la serie. No es una imagen de archivo.</figcaption></figure>`;
+    return `<figure class="portada"><img src="${pagina.portada}" alt="${escapar(pagina.portadaAlt || '')}" width="1200" height="675" fetchpriority="high"><figcaption>Dibujo a lápiz del storyboard de la serie.</figcaption></figure>`;
   },
 
   teaser() {
@@ -38,7 +38,7 @@ const piezas = {
   <source src="${t.video}" type="video/mp4">
   Tu navegador no puede reproducir este video. <a href="${t.video}">Descargalo</a>.
 </video>
-<figcaption id="teaser-desc"><span class="etiqueta-ia">Animatic · IA</span>${escapar(t.descripcion)} Duración: ${t.duracion}. Subtítulos: ${esTodo(t.subtitulos) ? marcaTodo : 'disponibles'}.</figcaption>
+<figcaption id="teaser-desc"><span class="etiqueta">Animatic</span>${escapar(t.descripcion)} Duración: ${t.duracion}. Subtítulos: ${esTodo(t.subtitulos) ? marcaTodo : 'disponibles'}.</figcaption>
 </section>`;
   },
 
@@ -80,12 +80,10 @@ const piezas = {
         const contratapa = l.contratapa
           ? `<figure class="contratapa"><img src="${l.contratapa}" alt="${escapar(l.contratapaAlt)}" width="480" height="720" loading="lazy"><figcaption>Contratapa</figcaption></figure>`
           : '';
+        // Solo se muestran las tiendas con enlace cargado; las vacías quedan preparadas en content/libros.json.
         const botones = l.compra
-          .map((c) =>
-            esTodo(c.url)
-              ? `<a class="boton" href="#todo" aria-disabled="true" data-todo="url de compra">Comprar en ${escapar(c.tienda)} ${marcaTodo}</a>`
-              : `<a class="boton" href="${c.url}" rel="noopener">Comprar en ${escapar(c.tienda)}</a>`
-          )
+          .filter((c) => !esTodo(c.url))
+          .map((c) => `<a class="boton" href="${escapar(c.url)}" target="_blank" rel="noopener">Comprar en ${escapar(c.tienda)}</a>`)
           .join('');
         return `<article class="libro" aria-labelledby="${l.isbn}">
 <div class="tapa">${tapa}${contratapa}</div>
@@ -96,7 +94,7 @@ const piezas = {
 <dt>Año</dt><dd>${escapar(l.anio)}</dd><dt>ISBN</dt><dd>${l.isbn}</dd><dt>Páginas</dt><dd>${l.paginas}</dd><dt>Público</dt><dd>${escapar(l.publico)}</dd></dl>
 <p class="sinopsis">${escapar(l.sinopsis)}</p>
 <p class="sinopsis-fuente">${escapar(l.fuenteSinopsis)}</p>
-<div class="botones">${botones}</div>
+${botones ? `<div class="botones">${botones}</div>` : ''}
 </div></article>`;
       })
       .join('\n')}</div>`;
@@ -136,7 +134,7 @@ const piezas = {
     // {{figuras archivo.jpg|texto alternativo archivo2.jpg|texto}}
     const partes = [...arg.matchAll(/(\S+\.(?:jpg|png|webp))\|([^|]+?)(?=\s+\S+\.(?:jpg|png|webp)\||$)/g)];
     return `<div class="figuras">${partes
-      .map(([, archivo, alt]) => `<figure class="figura"><img src="img/${archivo}" alt="${escapar(alt.trim())}" loading="lazy" width="1000" height="563"><figcaption><span class="etiqueta-ia">Ilustración IA</span>Storyboard del capítulo 2.</figcaption></figure>`)
+      .map(([, archivo, alt]) => `<figure class="figura"><img src="img/${archivo}" alt="${escapar(alt.trim())}" loading="lazy" width="1000" height="563"><figcaption>Storyboard del capítulo 2.</figcaption></figure>`)
       .join('')}</div>`;
   },
 };
@@ -176,13 +174,9 @@ ${cuerpo}
 </main>
 <footer class="pie"><div class="pie-in">
 <p><strong>${escapar(sitio.nombre)}</strong> · Serie «${escapar(sitio.serie)}» · Corrientes, Argentina.</p>
-<p>${escapar(sitio.avisoIA)} <a href="${sitio.enlaceHistoriaFiccion}">Cómo trabajamos: historia y ficción</a>.</p>
+<p><a href="${sitio.enlaceHistoriaFiccion}">Cómo trabajamos: historia y ficción</a>.</p>
 <p class="nota">Prototipo de la etapa 1 · ${enLinea(sitio.dominioNota)}</p>
 </div></footer>
-<aside class="aviso-ia" role="note" aria-label="Aviso sobre las imágenes">
-<span>Imágenes: ilustraciones generadas con IA, no documentos de archivo.</span>
-<a href="${sitio.enlaceHistoriaFiccion}">Historia y ficción</a>
-</aside>
 </body>
 </html>
 `;
@@ -206,16 +200,16 @@ function construirSitio() {
   writeFileSync(join(dist, 'estilos.css'), css);
 
   const dirPaginas = join(raiz, 'content/paginas');
-  const generadas = [];
+  const armadas = [];
   for (const archivo of readdirSync(dirPaginas).filter((f) => f.endsWith('.md'))) {
     const { datos, cuerpo } = separarFrontMatter(readFileSync(join(dirPaginas, archivo), 'utf8'));
     if (!datos.archivo) throw new Error(`Falta "archivo" en el front matter de ${archivo}`);
     writeFileSync(join(dist, datos.archivo), plantilla(datos, renderizar(cuerpo, datos)));
-    generadas.push(datos.archivo);
+    armadas.push(datos.archivo);
   }
-  const faltan = sitio.navegacion.map((n) => n.archivo).filter((a) => !generadas.includes(a));
+  const faltan = sitio.navegacion.map((n) => n.archivo).filter((a) => !armadas.includes(a));
   if (faltan.length) throw new Error(`La navegación apunta a páginas que no existen: ${faltan.join(', ')}`);
-  console.log(`Sitio construido en dist/: ${generadas.join(', ')}`);
+  console.log(`Sitio construido en dist/: ${armadas.join(', ')}`);
 }
 
 function construirBrief() {
@@ -230,7 +224,7 @@ ${markdownAHtml(md)}
 </main></body></html>
 `;
   writeFileSync(join(raiz, 'docs/brief-etapa1.html'), html);
-  console.log('Brief generado en docs/brief-etapa1.html');
+  console.log('Brief armado en docs/brief-etapa1.html');
 }
 
 construirSitio();

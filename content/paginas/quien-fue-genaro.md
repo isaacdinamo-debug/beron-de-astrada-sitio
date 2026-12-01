@@ -48,6 +48,6 @@ Según la tradición recogida por varias fuentes, esa noche un cura y sus herman
 - **Los libros son novelas históricas.** Los dos tomos de *El héroe olvidado* usan diálogos y escenas recreadas. Son nuestra base narrativa, no una prueba documental.
 - **Cada dato lleva su fuente o su estado.** Marcamos qué está respaldado, qué se discute y qué todavía no cotejamos. Cuando los libros chocan con otras fuentes (por ejemplo, la fecha de nacimiento o la tumba), lo decimos.
 - **La serie recrea.** En «La decisión de Genaro» hay diálogos imaginados y personajes compuestos. Cada capítulo va a tener su propia página de «qué es historia y qué es ficción».
-- **Las imágenes son ilustraciones con IA.** Los dibujos a lápiz se generan con inteligencia artificial para la serie. No son retratos de época ni documentos de archivo: de Genaro no tenemos iconografía comprobada que podamos mostrar como tal.
+- **Las imágenes son ilustraciones.** Los dibujos a lápiz se hicieron para la serie. No son retratos de época ni documentos de archivo: de Genaro no tenemos iconografía comprobada que podamos mostrar como tal.
 - **Las correcciones suman.** Si tenés un dato, una fuente o una corrección, [escribinos](redes-y-contacto.html#contacto).
 :::

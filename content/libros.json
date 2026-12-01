@@ -2,7 +2,9 @@
   {
     "tomo": "Tomo 1",
     "titulo": "Genaro Berón de Astrada: el héroe olvidado",
-    "autores": ["Orlando Ramón Barboza"],
+    "autores": [
+      "Orlando Ramón Barboza"
+    ],
     "anio": "2024 (mayo)",
     "isbn": "978-631-00-3965-7",
     "paginas": 115,
@@ -12,8 +14,14 @@
     "sinopsis": "«Este libro a través de diálogos ficticios ofrece una visión envolvente de la vida de un héroe poco conocido de Corrientes, situándolo en el vibrante contexto de la Argentina colonial y el turbulento período rosista. A través de relatos dramatizados basados en investigaciones históricas, la obra no solo narra las hazañas y desafíos de su protagonista, sino que también ofrece una perspectiva profunda sobre los conflictos y transformaciones sociales de la época.»",
     "fuenteSinopsis": "Síntesis de la ficha editorial del tomo 1 (fragmento).",
     "compra": [
-      { "tienda": "Amazon Kindle", "url": "TODO" },
-      { "tienda": "Apple Books", "url": "TODO" }
+      {
+        "tienda": "Google Play Libros",
+        "url": "https://play.google.com/store/books/details/Orlando_Ramon_Barboza_Genaro_Ber%C3%B3n_de_Astrada_el_h?id=yOoLEQAAQBAJ"
+      },
+      {
+        "tienda": "Amazon Kindle",
+        "url": ""
+      }
     ]
   },
   {
@@ -31,14 +39,20 @@
     "paginas": 125,
     "publico": "Adolescentes y jóvenes",
     "tapa": "",
-    "tapaPendiente": "Tapa pendiente: entre las capturas del tomo 2 no está la tapa (TODO: pedírsela a los autores).",
+    "tapaPendiente": "Tapa pendiente: entre las capturas del tomo 2 no está la tapa.",
     "contratapa": "img/contratapa-tomo2.jpg",
     "contratapaAlt": "Contratapa del tomo 2: un soldado arrodillado en el barro mira al cielo; el texto pregunta «Cuando llegó la hora de elegir, ¿vos qué harías?».",
     "sinopsis": "«En la Corrientes convulsionada del siglo XIX, cuando la patria todavía era un mapa en disputa y la libertad un riesgo, una familia se reúne a la mesa y una conversación sencilla abre la puerta a una historia grande. A través de escenas íntimas, diálogos y reconstrucciones narrativas, el libro revive el clima político y moral que rodeó la lucha correntina frente al poder concentrado de Buenos Aires y el drama de la Batalla de Pago Largo.»",
     "fuenteSinopsis": "Síntesis de la ficha del tomo 2 (fragmento).",
     "compra": [
-      { "tienda": "Amazon Kindle", "url": "TODO" },
-      { "tienda": "Google Libros", "url": "TODO" }
+      {
+        "tienda": "Google Play Libros",
+        "url": "https://play.google.com/store/books/details/Orlando_Ram%C3%B3n_Barboza_Genaro_Ber%C3%B3n_de_Astrada_El_h?id=467CEQAAQBAJ"
+      },
+      {
+        "tienda": "Amazon Kindle",
+        "url": ""
+      }
     ]
   }
 ]

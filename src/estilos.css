@@ -22,7 +22,6 @@ body {
   background: var(--papel);
   color: var(--grafito);
   font: 1.0625rem/1.65 var(--sans);
-  padding-bottom: 3.5rem; /* espacio para el aviso fijo */
 }
 img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--celeste-texto); text-underline-offset: 0.18em; }
@@ -68,7 +67,7 @@ main p, main li { max-width: 40rem; }
 .portada figcaption, .figura figcaption, .teaser figcaption {
   font-size: .78rem; color: var(--grafito-2); padding: .35rem 1rem; max-width: var(--ancho-amplio); margin: 0 auto;
 }
-.etiqueta-ia {
+.etiqueta {
   display: inline-block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
   border: 1px solid var(--trazo); padding: .05rem .4rem; margin-right: .4rem; border-radius: 2px; background: var(--papel);
 }
@@ -156,13 +155,6 @@ mark.todo { background: var(--todo); color: var(--grafito); padding: 0 .25rem; f
 .pie { border-top: 1px solid var(--trazo); background: var(--papel-2); font-size: .9rem; }
 .pie-in { max-width: var(--ancho-amplio); margin: 0 auto; padding: 1.5rem 1rem 2rem; display: grid; gap: .6rem; }
 .pie p { margin: 0; }
-.aviso-ia {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  background: var(--grafito); color: var(--papel); font-size: .8rem; line-height: 1.35;
-  padding: .55rem 1rem; display: flex; gap: .4rem 1rem; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center;
-  border-top: 3px solid var(--celeste);
-}
-.aviso-ia a { color: #fff; font-weight: 600; }
 
 .tabla { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1rem 0; }

@@ -4,7 +4,7 @@
   "bajada": "Genaro Berón de Astrada y la Corrientes que eligió",
   "serie": "La decisión de Genaro",
   "dominio": "https://elheroeolvidado.com.ar",
-  "dominioNota": "Dominio provisorio: todavía no está registrado (TODO).",
+  "dominioNota": "Dominio provisorio: todavía no está registrado.",
   "descripcion": "La historia de Genaro Berón de Astrada, gobernador de Corrientes, contada con rigor y con emoción: libros, serie audiovisual y fuentes.",
   "navegacion": [
     { "titulo": "Inicio", "archivo": "index.html" },
@@ -13,7 +13,6 @@
     { "titulo": "El proyecto", "archivo": "el-proyecto.html" },
     { "titulo": "Redes y contacto", "archivo": "redes-y-contacto.html" }
   ],
-  "avisoIA": "Las imágenes de este sitio son ilustraciones a lápiz generadas con IA para la serie. No son documentos de archivo ni retratos de época.",
   "enlaceHistoriaFiccion": "quien-fue-genaro.html#historia-y-ficcion",
   "teaser": {
     "video": "media/teaser-cap1.mp4",

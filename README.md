@@ -32,12 +32,12 @@ Para regenerar la versión HTML del brief después de editar el `.md`: `npm run 
 | Carpeta | Qué tiene |
 |---|---|
 | `content/paginas/*.md` | El texto de cada página (Markdown con un encabezado `---`). |
-| `content/sitio.json` | Nombre, menú, redes, suscripción, contacto, teaser y aviso de IA. |
+| `content/sitio.json` | Nombre, menú, redes, suscripción, contacto, teaser y enlace a «Historia y ficción». |
 | `content/libros.json` | Los dos tomos: fichas, sinopsis, tapas y enlaces de compra. |
 | `content/cronologia.json` | La línea de tiempo con la fuente y el estado de cada dato. |
 | `public/` | Imágenes y video que se copian tal cual (`img/`, `media/`). |
 | `src/` | Estilos y el conversor de Markdown. |
-| `scripts/build.mjs` | El generador: lee `content/` y escribe `dist/`. |
+| `scripts/build.mjs` | El script que arma el sitio: lee `content/` y escribe `dist/`. |
 | `infra/` | Workflow de publicación, desactivado hasta que se active. |
 
 En las páginas, `{{teaser}}`, `{{cronologia}}`, `{{libros}}`, `{{redes}}`, `{{suscripcion}}`, `{{contacto}}`, `{{accesos}}` y `{{portada}}` insertan piezas armadas con los datos JSON. Todo lo que dice `TODO` falta completarlo.
