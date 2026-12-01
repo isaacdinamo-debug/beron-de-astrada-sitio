@@ -27,7 +27,7 @@ const marcaTodo = '<mark class="todo">TODO</mark>';
 const piezas = {
   portada(pagina) {
     if (!pagina.portada) return '';
-    return `<figure class="portada"><img src="${pagina.portada}" alt="${escapar(pagina.portadaAlt || '')}" width="1200" height="675" fetchpriority="high"><figcaption>Dibujo a lápiz del storyboard de la serie.</figcaption></figure>`;
+    return `<figure class="portada"><img src="${pagina.portada}" alt="${escapar(pagina.portadaAlt || '')}" width="1200" height="675" fetchpriority="high"${pagina.portadaFoco ? ` style="object-position: ${escapar(pagina.portadaFoco)}"` : ''}><figcaption>Dibujo a lápiz del storyboard de la serie.</figcaption></figure>`;
   },
 
   teaser() {

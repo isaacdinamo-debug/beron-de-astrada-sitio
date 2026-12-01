@@ -2,8 +2,9 @@
 titulo: Quién fue Genaro
 archivo: quien-fue-genaro.html
 descripcion: Biografía breve y línea de tiempo de Genaro Berón de Astrada, con la fuente o el estado de cada dato.
-portada: img/pago-largo-campo.jpg
-portadaAlt: Ilustración a lápiz: el campo abierto de Pago Largo, con humo en el horizonte.
+portada: img/pago-largo-arenga.jpg
+portadaAlt: Ilustración a lápiz: Genaro, sable en alto y montado en su caballo bayo, arenga a la caballería correntina en Pago Largo bajo un cielo de tormenta.
+portadaFoco: center top
 ---
 
 {{portada}}
