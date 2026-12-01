@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitio Berón de Astrada · análisis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: expediente de producción. Portada con el estado, luego hallazgos, guion por unidades con columna de evidencia y un tablero de decisiones que se guardan */
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --ink:#15211f; --muted:#56635f; --line:#d3dcd9;
+  --river:#1f5a57; --river-soft:#dcebe8; --celeste:#3b7fb0;
+  --doc:#2d7048; --doc-bg:#e2f1e6; --cit:#4d4b9c; --cit-bg:#e8e7f7;
+  --rec:#8a5d00; --rec-bg:#f7edd3; --fic:#a0384a; --fic-bg:#f7e2e6; --int:#55606b; --int-bg:#e7ebef;
+  --display:"IM Fell English",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:56px}
+a{color:var(--river)}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15}
+h3{font:700 17px/1.35 var(--body);margin:0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--river)}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+section{display:grid;gap:18px}
+.sechead{display:grid;gap:8px}
+
+/* Portada */
+header.hero{padding-block:44px 0;display:grid;gap:22px}
+.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.02}
+.hero h1 i{color:var(--river)}
+.ribbon{height:8px;max-width:220px;background:linear-gradient(90deg,var(--celeste) 0 33%,var(--surface) 33% 66%,var(--celeste) 66%);border:1px solid var(--line);border-radius:2px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.status div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
+.status b{font:500 13px var(--mono);color:var(--river);font-variant-numeric:tabular-nums}
+.status span{font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:10px 16px;border-radius:999px;border:1px solid var(--river);background:var(--river);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--river)}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
+
+/* Hallazgos */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.card ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.card li{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* Evidencia */
+.pill{display:inline-block;font:600 11.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.e-doc{color:var(--doc);background:var(--doc-bg)} .e-cit{color:var(--cit);background:var(--cit-bg)}
+.e-rec{color:var(--rec);background:var(--rec-bg)} .e-fic{color:var(--fic);background:var(--fic-bg)} .e-int{color:var(--int);background:var(--int-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* Guion */
+.taken{display:flex;flex-wrap:wrap;gap:8px}
+.taken span{font-size:14px;border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.taken b{color:var(--river)}
+.units{display:grid;gap:0;border-top:1px solid var(--line)}
+.unit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tc{font:500 13px/1.5 var(--mono);color:var(--river);font-variant-numeric:tabular-nums;display:grid;gap:6px;align-content:start}
+.tc .n{font-size:22px;color:var(--ink);font-family:var(--display)}
+.ubody{display:grid;gap:10px;min-width:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.row .k{font:600 12px/1.6 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.voice{font-size:16.5px}
+.voice .who{font:600 12.5px var(--mono);letter-spacing:.04em;color:var(--river);margin-right:6px}
+.voice p{margin:0 0 6px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;background:var(--bg);border-radius:4px;padding:8px 10px;font-size:14px}
+.ev .src{color:var(--muted)}
+.unit.title .ubody{font-family:var(--display);font-size:24px}
+
+/* Decisiones */
+.dec{display:grid;gap:14px}
+.d{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+.d.done{border-color:var(--river)}
+.dtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.dstate{font:500 12px var(--mono);color:var(--muted)}
+.d.done .dstate{color:var(--river)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:15px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+.opt b{font-weight:600}
+.opt small{color:var(--muted);font-size:13.5px}
+.opt[aria-pressed="true"]{border-color:var(--river);background:var(--river-soft);box-shadow:inset 3px 0 0 var(--river)}
+.opt:disabled{cursor:default;opacity:.85}
+.rec{font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--river);margin-left:6px}
+textarea{width:100%;min-height:64px;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;resize:vertical}
+.nrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nrow button{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.saved{font-size:13.5px;color:var(--muted)}
+.banner{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.banner[data-kind="warn"]{border-color:var(--rec);background:var(--rec-bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14.5px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--river);border-color:var(--river);color:var(--bg)}
+.panel{display:grid;gap:18px}
+.prose{display:grid;gap:12px;max-width:78ch;min-width:0}
+.prose h2{font-size:26px}.prose h3{font-size:18px;margin-top:10px}.prose h4{font-size:16px}
+.prose p,.prose ul,.prose ol{margin:0}.prose ul,.prose ol{padding-left:20px;display:grid;gap:6px}
+.prose code{font:13px var(--mono);background:var(--bg);padding:1px 4px;border-radius:3px}
+.tbl{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.tbl table{border-collapse:collapse;min-width:640px;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.tbl th{font:600 12.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.wide{max-width:none}
+.note{border-left:3px solid var(--rec);background:var(--rec-bg);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;max-width:78ch}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:620px){
+  .unit{grid-template-columns:1fr;gap:8px}
+  .tc{display:flex;gap:12px;align-items:baseline}
+  .row{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.stage .when{font:500 12px var(--mono);color:var(--river)}
+.stage.first{border-color:var(--river);box-shadow:inset 3px 0 0 var(--river)}
+.tree{font:14px/1.7 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px}
+.flow b{color:var(--river)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Sitio del proyecto · análisis y diagnóstico · 1 de diciembre de 2026</div>
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>Un sitio para<br><i>Berón de Astrada</i></h1>
+  <p class="lede">Qué tiene que ser el sitio, para quién, qué contiene, cómo se construye por etapas, cómo se conecta con YouTube, Instagram y las demás redes, y qué se puede automatizar con lo que ya está hecho. Al final están las decisiones para aprobar la primera etapa. Lo que marques queda guardado en este navegador.</p>
+  <div class="status">
+    <div><b>PROPÓSITO</b><span>Que el espectador sienta que la historia de Genaro le pertenece</span></div>
+    <div><b>ETAPAS</b><span>4, empezando por una presentación con los libros y las redes</span></div>
+    <div><b>YA EXISTE</b><span>Guiones, storyboards, animatic, cronología e investigación</span></div>
+    <div><b>DECISIONES</b><span id="deccount">10 pendientes</span></div>
+  </div>
+  <div class="jump"><a class="btn" href="#decisiones">Tomar decisiones</a><a class="btn ghost" href="#etapas">Ver las etapas</a></div>
+</header>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Diagnóstico</div><h2>De dónde partimos</h2></div>
+  <div class="grid3">
+    <div class="card"><h3>El propósito ya está escrito</h3><p class="small">La Brújula dice que «el fin último del proyecto es Corrientes»: recuperar a Genaro para despertar orgullo y pertenencia, como parte de la identidad argentina. Además: «la historia aporta el rigor; el cine aporta la experiencia; Corrientes aporta el sentido». El sitio es la casa de esas tres cosas.</p></div>
+    <div class="card"><h3>Hay mucho material, pero interno</h3><p class="small">Dos capítulos con guion, storyboard a lápiz y animatic; la cronología verificada de 64 hechos; la investigación de vestuario; el análisis editorial y la Biblia de tres series. Todavía no hay nada terminado para el público: los capítulos son animatics, no episodios finales.</p></div>
+    <div class="card"><h3>El rigor es la marca diferencial</h3><p class="small">El proyecto ya distingue lo documentado de lo recreado. Eso, que en el guion son etiquetas de evidencia, en el sitio puede ser una seña de identidad: cada capítulo con su «qué es historia y qué es ficción». Ningún otro contenido sobre Berón lo hace.</p></div>
+    <div class="card"><h3>Los libros son de otros autores</h3><p class="small">Los tomos son de Orlando R. Barboza (el primero) y de Barboza, Aranda, H. E. Barboza, O. G. Barboza y Rubianes Gravier (el segundo). Para usar el título «El héroe olvidado», sus textos o sus tapas, y para vender o enlazar la compra, hace falta su acuerdo. Ver la pregunta 3.</p></div>
+    <div class="card"><h3>Las imágenes son de IA</h3><p class="small">La Biblia pide que la imagen generada no se presente como archivo. El sitio tiene que decirlo siempre, con una nota fija, y no mezclar las ilustraciones con retratos de época sin rotularlas.</p></div>
+    <div class="card"><h3>El tema es políticamente sensible</h3><p class="small">Rosas, federales, unitarios y Pago Largo generan discusión. La Brújula pide no caricaturizar a Rosas. El sitio tiene que mostrar sus fuentes y abrir un canal para correcciones, para que la discusión sume en lugar de restar.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Para quién</div><h2>Públicos y qué busca cada uno</h2></div>
+  <div class="tbl"><table><thead><tr><th>Público</th><th>Qué busca</th><th>Qué le da el sitio</th></tr></thead><tbody>
+    <tr><td><b>Correntinos en general</b></td><td>Emoción, orgullo, algo para compartir</td><td>Capítulos, cortos para redes, la historia en 2 minutos</td></tr>
+    <tr><td><b>Docentes y escuelas</b></td><td>Material confiable y listo para el aula</td><td>Capítulos por tema, guías, infografías, la cronología con fuentes</td></tr>
+    <tr><td><b>Estudiantes</b></td><td>Entender rápido y bien</td><td>Infografías, línea de tiempo y preguntas frecuentes</td></tr>
+    <tr><td><b>Lectores</b></td><td>Profundizar</td><td>Los dos tomos, con sus autores y dónde comprarlos</td></tr>
+    <tr><td><b>Investigadores y aficionados</b></td><td>Fuentes y debate</td><td>«Qué es historia y qué es ficción», fuentes y canal de correcciones</td></tr>
+    <tr><td><b>Instituciones y prensa</b></td><td>Saber quién está detrás y cómo sumarse</td><td>Sobre el proyecto, contacto y kit de prensa</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Contenidos</div><h2>Mapa del sitio completo</h2><p class="lede">El destino final. No se construye todo de una vez: cada etapa enciende una parte.</p></div>
+  <div class="tree">Inicio
+├─ Quién fue Genaro          biografía breve · la historia en 2 minutos · línea de tiempo
+├─ La serie                  «La decisión de Genaro»
+│   ├─ Capítulo 1 · El hijo de la viuda
+│   ├─ Capítulo 2 · Lo que se reclama
+│   ├─ Capítulo 3 · El precio
+│   └─ Detrás de escena       storyboards a lápiz, animatic, cómo se hizo
+├─ Documentales              proyectos futuros
+├─ Infografías               Pago Largo, la Corrientes de 1838, el bloqueo de los ríos, mapas
+├─ Libros                    los dos tomos · autores · dónde comprarlos
+├─ Para docentes             guías por capítulo · actividades · descargas
+├─ Historia y ficción         cronología verificada · fuentes · cómo trabajamos · correcciones
+└─ El proyecto               quiénes somos · contacto · prensa · redes</div>
+  <p class="small muted">Cada capítulo tiene su página propia: el video (alojado en YouTube), la sinopsis, qué es documentado y qué es recreación, los personajes, las fuentes y los enlaces a las redes. Las infografías salen de la cronología verificada.</p>
+</section>
+
+<section id="etapas">
+  <div class="sechead"><div class="eyebrow">Por etapas</div><h2>Cómo se construye</h2></div>
+  <div class="grid3">
+    <div class="stage first"><span class="when">ETAPA 1 · PRESENTACIÓN</span><h3>La casa abierta</h3><ul class="small"><li>Inicio con la identidad provisoria y un teaser (un fragmento del animatic a lápiz)</li><li>Quién fue Genaro, en una página corta y con fuentes</li><li>Libros, con enlaces de compra (si los autores están de acuerdo)</li><li>El proyecto, el contacto y los enlaces a las redes</li><li>Suscripción para recibir los estrenos</li></ul><p class="small muted">Ya hay material suficiente. Es lo que se aprueba ahora.</p></div>
+    <div class="stage"><span class="when">ETAPA 2 · LA SERIE</span><h3>Los capítulos</h3><ul class="small"><li>Una página por capítulo, con el video en YouTube</li><li>«Qué es historia y qué es ficción» en cada capítulo</li><li>Detrás de escena: storyboards y animatic</li><li>Los cortos para redes salen de cada capítulo</li></ul><p class="small muted">Arranca cuando haya un capítulo terminado, aunque sea en formato animatic.</p></div>
+    <div class="stage"><span class="when">ETAPA 3 · CONOCIMIENTO</span><h3>Infografías y escuelas</h3><ul class="small"><li>Línea de tiempo interactiva con la cronología verificada</li><li>Infografías: Pago Largo, el bloqueo de los ríos, la Corrientes de 1838</li><li>Sección para docentes, con guías descargables</li></ul></div>
+    <div class="stage"><span class="when">ETAPA 4 · AMPLIACIÓN</span><h3>Documentales y más series</h3><ul class="small"><li>Documentales y proyectos nuevos</li><li>Las series Infantil y Jóvenes y adultos de la Biblia</li><li>Archivo de fuentes y colaboraciones con instituciones</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Marca</div><h2>Branding: qué hay que definir</h2></div>
+  <div class="grid3">
+    <div class="card"><h3>Nombre</h3><p class="small">Hay que separar el nombre del proyecto del de la serie. Opciones: <b>«Berón de Astrada»</b> como paraguas, que es claro y sirve para todo; <b>«La decisión de Genaro»</b>, que es el nombre de la serie y queda corto para documentales; <b>«Pago Largo»</b>, que es potente pero reduce la historia a la batalla. «El héroe olvidado» es el título de los libros: no conviene usarlo sin los autores.</p></div>
+    <div class="card"><h3>Lenguaje visual</h3><p class="small">El storyboard a lápiz ya tiene una estética propia: grafito sobre papel blanco. Puede ser la base de la marca, con el papel como fondo y el trazo como gesto. Los colores con sentido son el celeste y blanco de la divisa correntina y, con cuidado, el rojo punzó como señal del poder federal. Esos colores cargan sentido político, así que su uso tiene que estar pensado.</p></div>
+    <div class="card"><h3>Tono</h3><p class="small">Épica merecida, no solemnidad constante: lo que dice la Brújula. Rigor visible, emoción sin falsear y Corrientes en primera persona. Nada de «el héroe perfecto».</p></div>
+  </div>
+  <p class="small muted">La identidad completa (logo, paleta, tipografías y piezas para redes) se puede desarrollar en una etapa aparte. Hay una herramienta conectada (Higgsfield) que arma sistemas de marca completos a partir de una dirección aprobada.</p>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Redes</div><h2>Qué va en cada canal</h2></div>
+  <div class="tbl"><table><thead><tr><th>Canal</th><th>Rol</th><th>Contenido</th></tr></thead><tbody>
+    <tr><td><b>YouTube</b></td><td>Donde viven los capítulos</td><td>Capítulos completos, detrás de escena, Shorts</td></tr>
+    <tr><td><b>Instagram</b></td><td>Descubrimiento y comunidad</td><td>Reels de 30 a 60 s, carruseles de infografías, «¿sabías que…?»</td></tr>
+    <tr><td><b>Facebook</b></td><td>Llegar al público correntino adulto y a las escuelas</td><td>Capítulos, efemérides (31 de marzo, Pago Largo) y comunidad</td></tr>
+    <tr><td><b>TikTok</b></td><td>Público joven (opcional)</td><td>Los mismos cortos verticales</td></tr>
+    <tr><td><b>Sitio</b></td><td>La casa: profundidad y fuentes</td><td>Todo lo anterior, ordenado y con fuentes</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Automatización</div><h2>Del guion a las redes, sin rehacer nada a mano</h2>
+  <p class="lede">La mitad del circuito ya existe: el storyboard se genera, el animatic se arma solo en After Effects y todo queda en git. Falta conectar la publicación.</p></div>
+  <div class="flow"><span><b>Guion</b> (JSON)</span>→<span><b>Storyboard</b> a lápiz</span>→<span><b>Animatic</b> en After Effects</span>→<span><b>Capítulo</b> renderizado</span>→<span><b>Cortes</b> verticales y miniaturas</span>→<span><b>Publicación</b> en YouTube e Instagram</span>→<span><b>Sitio</b> que se actualiza solo</span></div>
+  <ul class="small">
+    <li><b>El sitio se alimenta de datos:</b> cada capítulo es un archivo con título, sinopsis, video, fuentes y evidencias, y el sitio se reconstruye solo cuando se suben cambios al repo.</li>
+    <li><b>Cada capítulo genera sus piezas:</b> miniatura para YouTube, 3 o 4 cortes verticales, carrusel de «historia y ficción» y textos de publicación. Se preparan automáticamente y se aprueban antes de salir.</li>
+    <li><b>Calendario:</b> efemérides (31 de marzo, nacimiento, jura) y estrenos programados, con avisos para aprobar.</li>
+    <li><b>Siempre con aprobación:</b> nada se publica solo. Se prepara automáticamente y lo aprobás vos.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Tecnología</div><h2>Cómo construirlo</h2></div>
+  <div class="grid3">
+    <div class="card"><h3>Sitio estático en el repo (recomendado)</h3><p class="small">Un sitio generado a partir de los archivos del repo <code>sitio/</code>, publicado gratis o casi gratis (por ejemplo, en GitHub Pages o Cloudflare Pages). Los videos se alojan en YouTube. Es rápido, barato, fácil de automatizar y no depende de nadie.</p></div>
+    <div class="card"><h3>Higgsfield Websites</h3><p class="small">Está conectado y arma y publica sitios completos. Es cómodo para empezar, pero el sitio depende de esa plataforma.</p></div>
+    <div class="card"><h3>Un gestor como WordPress</h3><p class="small">Es más fácil para que otras personas carguen contenido sin tocar código, pero exige mantenimiento y es más difícil de automatizar.</p></div>
+  </div>
+</section>
+
+<section id="decisiones">
+  <div class="sechead"><div class="eyebrow">Para vos</div><h2>Decisiones para aprobar la etapa 1</h2>
+  <p class="lede">Tocá una opción y agregá una nota si querés. Al terminar, copiá tus decisiones y pegámelas en el chat.</p></div>
+  <div class="banner">Cuando termines, tocá <button type="button" id="copy" class="btn" style="padding:6px 12px;font-size:14px">Copiar mis decisiones</button> <span id="copied" class="muted"></span></div>
+  <textarea id="fallback" hidden readonly style="min-height:160px"></textarea>
+  <div class="dec" id="dec"></div>
+</section>
+
+<footer>Base: Brújula creativa (docs/), Biblia de las tres series (analisis/), cronología verificada del 24/11, producción de los capítulos 1 y 2 (produccion/). Este análisis está en el repo del sitio: sitio/analisis/.</footer>
+</div>
+<script>
+const D=[
+ {id:"nombre",q:"¿Cómo se llama el proyecto (la marca paraguas)?",o:[["beron","«Berón de Astrada»","Claro, sirve para la serie, los documentales y los libros.",true],["decision","«La decisión de Genaro»","El nombre de la serie, usado para todo."],["otro","Otro nombre","Proponelo en la nota."]]},
+ {id:"objetivo",q:"¿Cuál es el objetivo principal del sitio?",o:[["pertenencia","Que los correntinos conozcan y sientan su historia","Lo que pide la Brújula.",true],["escuelas","Ser material de referencia para escuelas","Más educativo, con guías y descargas."],["libros","Difundir y vender los libros","Más comercial."]]},
+ {id:"autores",q:"¿Qué relación tiene el proyecto con los autores de los dos tomos?",o:[["socios","Trabajamos con ellos y están de acuerdo","Se pueden usar el título, las tapas y la venta.",false],["consultar","Todavía hay que hablar con ellos","La etapa 1 solo enlaza dónde comprar y cita los libros.",true],["propio","Soy uno de los autores o tengo los derechos","Menos restricciones."]]},
+ {id:"etapa1",q:"¿Qué alcance tiene la etapa 1?",o:[["presentacion","Presentación: inicio, quién fue Genaro, libros, proyecto y redes","Se puede lanzar ya, con un teaser del animatic.",true],["con_cap","Lo mismo y además el capítulo 1 en animatic","Muestra la serie, pero el animatic todavía no es la versión final."],["minimo","Una sola página con suscripción","Lo más rápido, solo para reservar el lugar."]]},
+ {id:"tecnologia",q:"¿Cómo construimos el sitio?",o:[["estatico","Sitio estático en el repo sitio/, publicado en GitHub o Cloudflare Pages","Barato, rápido y fácil de automatizar.",true],["higgsfield","Higgsfield Websites","Cómodo, pero depende de la plataforma."],["cms","Un gestor como WordPress","Fácil para cargar contenido, más mantenimiento."]]},
+ {id:"dominio",q:"¿Qué dominio usamos?",o:[["comar","Uno .com.ar, como beronastrada.com.ar","Identidad argentina y correntina. Hay que ver si está libre.",true],["com","Uno .com","Más internacional."],["despues","Lo decidimos después","Mientras tanto se usa una dirección provisoria y gratuita."]]},
+ {id:"redes",q:"¿Con qué redes arrancamos?",o:[["yt_ig","YouTube e Instagram","Los capítulos y los cortos.",true],["yt_ig_fb","YouTube, Instagram y Facebook","Suma al público correntino adulto."],["todas","Todas, incluido TikTok","Más alcance y más trabajo."]]},
+ {id:"marca",q:"¿Cómo avanzamos con el branding?",o:[["lapiz","Partir de la estética a lápiz y desarrollar la identidad completa","Logo, paleta, tipografías y piezas.",true],["provisoria","Una identidad provisoria simple para la etapa 1","La marca completa se hace después."],["externo","Lo hace un diseñador","Preparo un brief para pasárselo."]]},
+ {id:"automatizar",q:"¿Qué automatizamos primero?",o:[["piezas","Las piezas para redes de cada capítulo (miniatura, cortes y textos), con aprobación","Ahorra la mayor cantidad de trabajo manual.",true],["sitio","Que el sitio se actualice solo desde el repo","Base técnica del resto."],["calendario","El calendario de efemérides y estrenos","Constancia en redes."]]},
+ {id:"siguiente",q:"¿Qué hago con lo que decidas?",o:[["brief","Escribir el brief de la etapa 1 y armar un prototipo navegable en el repo sitio/","Lo ves funcionando antes de publicar.",true],["marca","Empezar por la marca","Primero la identidad y después el sitio."],["plan","Solo un plan detallado con tiempos y costos","Sin construir todavía."]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="beron-sitio-analisis-v1";const state={};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const decEl=document.getElementById("dec");
+function renderDec(){decEl.innerHTML=D.map((d,i)=>{const s=state[d.id]||{};const done=!!s.opcion;return `<article class="d${done?" done":""}" data-id="${d.id}"><div class="dtop"><h3>${i+1}. ${esc(d.q)}</h3><span class="dstate">${done?"Decidida":"Pendiente"}</span></div><div class="opts">${d.o.map(([v,l,h,r])=>`<button type="button" class="opt" id="o-${d.id}-${v}" data-v="${v}" aria-pressed="${s.opcion===v}"><b>${esc(l)}${r?'<span class="rec">Recomendada</span>':""}</b><small>${esc(h)}</small></button>`).join("")}</div><label class="small muted" for="n-${d.id}">Nota (opcional)</label><textarea id="n-${d.id}" placeholder="Algo que quieras que tenga en cuenta">${esc(s.nota||"")}</textarea><div class="nrow"><button type="button" data-save="${d.id}">Guardar nota</button><span class="saved" id="s-${d.id}"></span></div></article>`}).join("");
+ const c=D.filter(d=>state[d.id]&&state[d.id].opcion).length;document.getElementById("deccount").textContent=c?`${c} de ${D.length} decididas`:`${D.length} pendientes`}
+function save(id,p){state[id]=Object.assign({},state[id],p);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}renderDec();const m=document.getElementById("s-"+id);if(m)m.textContent=ok?"Guardado en este navegador":"No se pudo guardar"}
+decEl.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){const id=o.closest(".d").dataset.id;save(id,{opcion:o.dataset.v,nota:document.getElementById("n-"+id).value});return}const b=e.target.closest("[data-save]");if(b){const id=b.dataset.save;save(id,{nota:document.getElementById("n-"+id).value})}});
+function resumen(){return "Decisiones · sitio Berón de Astrada, etapa 1\n\n"+D.map((d,i)=>{const s=state[d.id]||{};const o=d.o.find(x=>x[0]===s.opcion);return `${i+1}. ${d.q}\n   → ${o?o[1]:"(sin decidir)"}${s.nota?"\n   Nota: "+s.nota:""}`}).join("\n\n")}
+document.getElementById("copy").addEventListener("click",async()=>{const t=resumen();const c=document.getElementById("copied");try{await navigator.clipboard.writeText(t);c.textContent="Copiado. Pegalo en el chat."}catch(e){const f=document.getElementById("fallback");f.value=t;f.hidden=false;f.select();c.textContent="Copiá el texto de abajo."}});
+renderDec();
+</script>
+</body>
+</html>
