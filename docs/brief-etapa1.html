@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief etapa 1 · El héroe olvidado</title>
+<style>/* Identidad provisoria · etapa 1 · grafito sobre papel blanco */
+:root {
+  --papel: #fbfaf6;
+  --papel-2: #f1efe8;
+  --grafito: #262626;
+  --grafito-2: #4a4a4a;
+  --trazo: #b9b6ad;
+  --celeste: #74acdf;       /* divisa correntina: solo acentos */
+  --celeste-texto: #22618f; /* versión con contraste AA sobre papel */
+  --todo: #fff1a8;
+  --serif: "IM Fell English", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ancho: 46rem;
+  --ancho-amplio: 68rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--grafito);
+  font: 1.0625rem/1.65 var(--sans);
+  padding-bottom: 3.5rem; /* espacio para el aviso fijo */
+}
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--celeste-texto); text-underline-offset: 0.18em; }
+a:hover { color: var(--grafito); }
+:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
+
+.saltar {
+  position: absolute; left: -999px; top: 0;
+  background: var(--grafito); color: var(--papel); padding: .5rem 1rem; z-index: 20;
+}
+.saltar:focus { left: 1rem; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; color: var(--grafito); }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); margin: .2em 0 .5em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 1.8em 0 .5em; }
+h3 { font-size: 1.35rem; margin: 1.4em 0 .4em; }
+.volanta {
+  font: 600 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--grafito-2); margin: 2.5rem 0 0;
+}
+.volanta::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: var(--celeste); vertical-align: middle; margin-right: .6rem; }
+
+/* Cabecera */
+.cabecera { border-bottom: 1px solid var(--trazo); background: var(--papel); }
+.cabecera-in { max-width: var(--ancho-amplio); margin: 0 auto; padding: .9rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
+.marca { font-family: var(--serif); font-size: 1.55rem; color: var(--grafito); text-decoration: none; line-height: 1; }
+.marca small { display: block; font: .72rem/1.3 var(--sans); letter-spacing: .08em; color: var(--grafito-2); margin-top: .25rem; }
+.nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-left: auto; }
+.nav a { color: var(--grafito); text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; font-size: .97rem; }
+.nav a[aria-current="page"] { border-bottom-color: var(--celeste); }
+.nav a:hover { border-bottom-color: var(--trazo); }
+@media (max-width: 640px) {
+  .nav { margin-left: 0; width: 100%; overflow-x: auto; flex-wrap: nowrap; gap: 1rem; padding-bottom: .2rem; }
+  .nav a { white-space: nowrap; }
+}
+
+main { max-width: var(--ancho); margin: 0 auto; padding: 0 1rem 3rem; }
+main p, main li { max-width: 40rem; }
+
+/* Portada ilustrada */
+.portada { margin: 0 calc(50% - 50vw); max-width: 100vw; position: relative; }
+.portada img { width: 100%; max-height: 62vh; object-fit: cover; border-bottom: 1px solid var(--trazo); }
+.portada figcaption, .figura figcaption, .teaser figcaption {
+  font-size: .78rem; color: var(--grafito-2); padding: .35rem 1rem; max-width: var(--ancho-amplio); margin: 0 auto;
+}
+.etiqueta-ia {
+  display: inline-block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid var(--trazo); padding: .05rem .4rem; margin-right: .4rem; border-radius: 2px; background: var(--papel);
+}
+
+/* Teaser */
+.teaser { margin: 2rem 0; }
+.teaser video { width: 100%; aspect-ratio: 16 / 9; background: #111; border: 1px solid var(--grafito); }
+.teaser h2 { margin-top: 0; }
+.teaser figcaption { padding: .5rem 0; }
+
+/* Accesos */
+.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 2.5rem 0; padding: 0; list-style: none; }
+.accesos li { max-width: none; }
+.accesos a {
+  display: block; height: 100%; padding: 1.1rem 1.1rem 1.2rem; border: 1px solid var(--trazo); background: #fff;
+  text-decoration: none; color: var(--grafito); transition: border-color .15s;
+}
+.accesos a:hover { border-color: var(--grafito); }
+.accesos strong { font: 400 1.35rem/1.2 var(--serif); display: block; margin-bottom: .3rem; }
+.accesos span { font-size: .93rem; color: var(--grafito-2); }
+
+/* Cronología */
+.cronologia { list-style: none; padding: 0; margin: 1.5rem 0; border-left: 2px solid var(--grafito); }
+.cronologia li { position: relative; padding: 0 0 1.4rem 1.4rem; max-width: none; }
+.cronologia li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--papel); border: 2px solid var(--grafito); }
+.cronologia .fecha { font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; display: block; }
+.cronologia .hecho { display: block; }
+.cronologia .fuente { display: block; font-size: .85rem; color: var(--grafito-2); margin-top: .25rem; }
+.estado { display: inline-block; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; padding: .05rem .4rem; border-radius: 2px; margin-right: .35rem; border: 1px solid; }
+.estado-respaldado { border-color: var(--grafito); }
+.estado-discutido { border-color: var(--celeste-texto); color: var(--celeste-texto); }
+.estado-sin-cotejar { border-style: dashed; border-color: var(--grafito-2); color: var(--grafito-2); }
+.leyenda { font-size: .85rem; color: var(--grafito-2); display: grid; gap: .3rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+
+/* Recuadros */
+.recuadro { margin: 2.5rem 0; padding: 1.3rem 1.3rem .6rem; background: #fff; border: 1px solid var(--grafito); box-shadow: 6px 6px 0 var(--papel-2); }
+.recuadro h2 { margin-top: 0; }
+.historia-ficcion { border-top: 4px solid var(--celeste); }
+
+/* Libros */
+.libros { display: grid; gap: 2.5rem; margin: 2rem 0; }
+.libro { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 560px) { .libro { grid-template-columns: 1fr; } .libro .tapa { max-width: 14rem; } }
+.libro .tapa img { border: 1px solid var(--trazo); box-shadow: 4px 4px 0 var(--papel-2); }
+.tapa-pendiente { aspect-ratio: 2 / 3; display: grid; place-items: center; text-align: center; padding: 1rem; border: 2px dashed var(--trazo); font-size: .85rem; color: var(--grafito-2); background: #fff; }
+.contratapa { margin-top: .8rem; }
+.contratapa img { max-width: 7rem; border: 1px solid var(--trazo); }
+.contratapa figcaption { font-size: .75rem; color: var(--grafito-2); }
+.libro h2 { margin: 0 0 .3rem; }
+.ficha { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; font-size: .93rem; margin: .6rem 0 1rem; }
+.ficha dt { color: var(--grafito-2); }
+.ficha dd { margin: 0; }
+.sinopsis { font-style: italic; }
+.sinopsis-fuente { font-size: .8rem; color: var(--grafito-2); }
+.botones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.boton {
+  display: inline-block; padding: .65rem 1.1rem; border: 1.5px solid var(--grafito); background: var(--grafito); color: var(--papel);
+  text-decoration: none; font-weight: 600; font-size: .95rem; cursor: pointer; font-family: var(--sans);
+}
+.boton:hover { background: var(--papel); color: var(--grafito); }
+.boton.secundario { background: transparent; color: var(--grafito); }
+.boton[aria-disabled="true"], .boton:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Figuras */
+.figuras { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.figura { margin: 0; }
+.figura img { border: 1px solid var(--trazo); }
+.figura figcaption { padding: .35rem 0; }
+
+/* Redes y formularios */
+.redes { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.redes li { border: 1px solid var(--trazo); padding: .9rem 1rem; background: #fff; max-width: none; }
+.redes a { font: 400 1.3rem/1.2 var(--serif); }
+.redes span { display: block; font-size: .93rem; color: var(--grafito-2); }
+form.suscripcion { display: grid; gap: .6rem; max-width: 28rem; margin: 1rem 0; }
+label { font-weight: 600; font-size: .95rem; }
+input[type="email"], input[type="text"] {
+  font: inherit; padding: .6rem .7rem; border: 1.5px solid var(--grafito-2); background: #fff; color: var(--grafito); width: 100%;
+}
+.nota { font-size: .85rem; color: var(--grafito-2); }
+
+mark.todo { background: var(--todo); color: var(--grafito); padding: 0 .25rem; font: 700 .78em/1 var(--sans); letter-spacing: .04em; }
+
+/* Pie */
+.pie { border-top: 1px solid var(--trazo); background: var(--papel-2); font-size: .9rem; }
+.pie-in { max-width: var(--ancho-amplio); margin: 0 auto; padding: 1.5rem 1rem 2rem; display: grid; gap: .6rem; }
+.pie p { margin: 0; }
+.aviso-ia {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--grafito); color: var(--papel); font-size: .8rem; line-height: 1.35;
+  padding: .55rem 1rem; display: flex; gap: .4rem 1rem; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center;
+  border-top: 3px solid var(--celeste);
+}
+.aviso-ia a { color: #fff; font-weight: 600; }
+
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1rem 0; }
+th, td { border-bottom: 1px solid var(--trazo); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+th { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid var(--celeste); }
+code { font-size: .9em; background: var(--papel-2); padding: 0 .25rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+body{padding-bottom:2rem} main{max-width:52rem;padding-top:1rem}
+</style></head><body><main>
+<p class="volanta">Brief · etapa 1 · 1 de diciembre de 2026</p>
+<h1 id="el-heroe-olvidado-sitio-etapa-1-presentacion">El héroe olvidado: sitio, etapa 1 (presentación)</h1>
+<p>Este brief fija qué tiene que lograr la primera etapa del sitio, qué contiene cada página, cómo se ve y suena, qué requisitos cumple y cómo se aprueba. Lo acompaña un prototipo navegable en este mismo repo (<code>content/</code>, <code>scripts/</code>, <code>public/</code>). Base: la Brújula creativa, el análisis del sitio (<code>analisis/analisis-sitio.html</code>), el dossier histórico del proyecto y las decisiones del dueño del 1/12/2026.</p>
+<h2 id="1-objetivo">1. Objetivo</h2>
+<p>Que los correntinos <strong>conozcan y sientan</strong> la historia de Genaro Berón de Astrada. La etapa 1 abre la casa: presenta el proyecto, los dos libros y la serie, y empieza a juntar una comunidad (redes y suscripción) para los estrenos.</p>
+<ul><li><strong>Marca paraguas:</strong> <em>El héroe olvidado</em>, el título de los libros, con el acuerdo de sus autores.</li><li><strong>Serie audiovisual:</strong> «La decisión de Genaro».</li><li><strong>Principio rector:</strong> la historia aporta el rigor; el cine aporta la experiencia; Corrientes aporta el sentido.</li></ul>
+<h2 id="2-publicos">2. Públicos</h2>
+<div class="tabla"><table><thead><tr><th>Público</th><th>Qué busca</th><th>Qué le da la etapa 1</th></tr></thead><tbody><tr><td>Correntinos en general</td><td>Emoción, orgullo, algo para compartir</td><td>La promesa, el teaser y las redes</td></tr><tr><td>Lectores</td><td>Profundizar</td><td>Los dos tomos, sus autores y dónde comprarlos</td></tr><tr><td>Docentes y estudiantes</td><td>Datos confiables</td><td>Biografía breve con la fuente de cada dato</td></tr><tr><td>Investigadores y aficionados</td><td>Fuentes y debate</td><td>Estados de cada dato, «Historia y ficción» y un canal de correcciones</td></tr><tr><td>Instituciones y prensa</td><td>Saber quién está detrás</td><td>El proyecto y el contacto</td></tr></tbody></table></div>
+<h2 id="3-mensajes-clave">3. Mensajes clave</h2>
+<ol><li><strong>Corrientes eligió.</strong> En 1839 una provincia sostuvo su reclamo hasta Pago Largo, y su gobernador lo pagó con la vida.</li><li><strong>Esta historia es tuya.</strong> No es una historia lejana: es parte de la identidad correntina y argentina.</li><li><strong>Con las fuentes a la vista.</strong> Decimos qué está documentado, qué se discute y qué es recreación.</li><li><strong>Libros, serie y más.</strong> Dos tomos ya publicados y una serie a lápiz en camino.</li></ol>
+<h2 id="4-mapa-de-la-etapa-1">4. Mapa de la etapa 1</h2>
+<div class="tabla"><table><thead><tr><th>Página</th><th>Archivo</th><th>Contenido</th></tr></thead><tbody><tr><td>Inicio</td><td><code>index.html</code></td><td>Ilustración de portada, la promesa en dos párrafos, el teaser del capítulo 1 (42 s de animatic a lápiz) y cuatro accesos a las secciones</td></tr><tr><td>Quién fue Genaro</td><td><code>quien-fue-genaro.html</code></td><td>Biografía breve (unas 520 palabras), línea de tiempo de 13 hitos con la fuente o el estado de cada uno, y el recuadro «Historia y ficción»</td></tr><tr><td>Libros</td><td><code>libros.html</code></td><td>Los dos tomos: título, autores, año, ISBN, páginas, público, sinopsis de la ficha, tapa y botones de compra</td></tr><tr><td>El proyecto</td><td><code>el-proyecto.html</code></td><td>Qué es el proyecto, quiénes somos (a completar), la serie «La decisión de Genaro» con su teaser y los créditos de los autores</td></tr><tr><td>Redes y contacto</td><td><code>redes-y-contacto.html</code></td><td>YouTube, Instagram y Facebook con el rol de cada uno, formulario de suscripción a los estrenos y contacto</td></tr><tr><td>En todas</td><td></td><td>Cabecera con la marca y el menú; pie con el aviso sobre las imágenes con IA; aviso fijo abajo con un enlace a «Historia y ficción»</td></tr></tbody></table></div>
+<p><strong>Fuera de esta etapa:</strong> páginas por capítulo, detrás de escena, infografías, sección docente, documentales (etapas 2 a 4 del análisis).</p>
+<h3 id="reglas-de-contenido-de-quien-fue-genaro">Reglas de contenido de «Quién fue Genaro»</h3>
+<ul><li>Solo hechos que el dossier marca con respaldo. Cada dato muestra su fuente o su estado: <strong>respaldado</strong>, <strong>discutido</strong> o <strong>citado sin cotejar</strong>.</li><li>Lo discutido se presenta como discutido: el nacimiento (1804 o 1801), la fecha de la asunción (2, 12 o 14 de diciembre de 1837), los lanzazos (17 o 18).</li><li>Nada de lo que recrean los tomos aparece como hecho. Donde los libros chocan con otras fuentes se dice (por ejemplo, la tumba).</li><li>Berón se presenta como federal constitucionalista; no se usa la oposición «rojo federal contra celeste republicano».</li><li>Rosas no se caricaturiza.</li></ul>
+<h2 id="5-tono">5. Tono</h2>
+<p>Épica merecida, no solemnidad constante. Frases cortas y concretas, en español rioplatense neutro, con el voseo de la contratapa del tomo 2 («¿vos qué harías?») para hablarle al visitante. Rigor visible sin tono de manual. Nada de «el héroe perfecto»: el orgullo nace de lo que Corrientes decidió y de lo que le costó.</p>
+<h2 id="6-identidad-provisoria">6. Identidad provisoria</h2>
+<p>La identidad completa (logo, paleta, tipografías y piezas para redes) se desarrolla aparte. Esta es una identidad provisoria, coherente con el storyboard a lápiz.</p>
+<ul><li><strong>Papel y grafito:</strong> fondo papel <code>#fbfaf6</code>, texto grafito <code>#262626</code>, trazos <code>#b9b6ad</code>.</li><li><strong>Acento:</strong> el celeste de la divisa correntina (<code>#74acdf</code>), solo en líneas, filetes y foco; en texto, su versión oscura <code>#22618f</code>, que cumple el contraste AA. El blanco ya lo da el papel. No se usa el rojo punzó en esta etapa.</li><li><strong>Tipografías:</strong> <em>IM Fell English</em> (serif de época, de Google Fonts) para los títulos; la sans del sistema para el texto, que no descarga nada y se lee bien en cualquier celular.</li><li><strong>Imágenes:</strong> solo cuadros a lápiz de los storyboards, en escala de grises y comprimidos. Cada uno lleva la etiqueta «Ilustración IA».</li><li><strong>Gesto gráfico:</strong> bordes finos, sombras planas de papel y una línea celeste como volanta.</li></ul>
+<h2 id="7-requisitos">7. Requisitos</h2>
+<ul><li><strong>Aviso fijo sobre las imágenes.</strong> En todas las páginas: «las imágenes son ilustraciones generadas con IA, no documentos de archivo», con un enlace a «Historia y ficción». Además, cada imagen tiene su etiqueta.</li><li><strong>Accesibilidad:</strong> HTML semántico, idioma <code>es-AR</code>, enlace para saltar al contenido, foco visible, textos alternativos descriptivos, contraste AA y video con controles, sin reproducción automática y con descripción. Pendiente: subtítulos del teaser.</li><li><strong>Celulares primero:</strong> se diseña para 360–390 px de ancho; el menú se desplaza en horizontal y la ficha de cada libro se apila.</li><li><strong>Velocidad:</strong> sitio estático sin JavaScript. Imágenes de 75 a 130 KB, carga diferida y el video sin precarga (<code>preload=&quot;none&quot;</code>). Objetivo: menos de 600 KB en la primera vista sin el video y Lighthouse de 90 o más en rendimiento y accesibilidad.</li><li><strong>Privacidad:</strong> sin cookies ni seguimiento en esta etapa.</li><li><strong>Indexación:</strong> mientras sea prototipo, <code>noindex</code>. Se abre al publicar.</li></ul>
+<h2 id="8-automatizacion">8. Automatización</h2>
+<p>La primera automatización es que <strong>el sitio se actualice solo desde el repo</strong>.</p>
+<ul><li>Los contenidos son datos: páginas en Markdown (<code>content/paginas/*.md</code>) y datos en JSON (<code>content/sitio.json</code>, <code>libros.json</code>, <code>cronologia.json</code>).</li><li>Un generador propio, sin dependencias (<code>scripts/build.mjs</code>, Node 18 o más), arma <code>dist/</code>.</li><li><strong>Por qué un script propio y no Astro o Eleventy:</strong> son cinco páginas con piezas repetidas; un script de unas 400 líneas (generador y conversor de Markdown) alcanza, no hay que instalar paquetes, no hay dependencias que actualizar ni riesgos de cadena de suministro, se construye en menos de un segundo y cualquier servicio de publicación lo corre con solo Node. Si en la etapa 3 hacen falta imágenes responsivas automáticas o una línea de tiempo interactiva, conviene migrar a Astro, y el contenido en <code>content/</code> se reutiliza tal cual.</li><li><strong>Publicación:</strong> Cloudflare Pages, gratis aunque el repo sea privado. Cada <code>git push</code> a <code>main</code> reconstruye y publica. Está preparado y <strong>sin conectar</strong>; los pasos están en <code>docs/publicar.md</code>.</li></ul>
+<h2 id="9-pendientes-todo">9. Pendientes (<mark class="todo">TODO</mark>)</h2>
+<ul><li>Enlaces de compra de los dos tomos y la tapa del tomo 2 (no está entre las capturas; se muestra un marcador y la contratapa).</li><li>Enlaces a YouTube, Instagram y Facebook.</li><li>Servicio de suscripción y correo de contacto.</li><li>«Quiénes somos»: personas y roles.</li><li>Subtítulos del teaser.</li><li>Registro del dominio (libres al 1/12/2026: <code>elheroeolvidado.com.ar</code>, <code>beronastrada.com.ar</code>, <code>berondeastrada.com.ar</code>).</li></ul>
+<h2 id="10-criterios-para-aprobar-la-etapa">10. Criterios para aprobar la etapa</h2>
+<ol><li>Las cinco páginas existen, navegan entre sí y se leen bien en un celular de 360 px.</li><li>La biografía tiene entre 400 y 600 palabras y cada hito de la línea de tiempo muestra su fuente o estado; el dueño revisa que no haya recreación presentada como hecho.</li><li>El aviso sobre las imágenes con IA aparece en todas las páginas y cada imagen está rotulada.</li><li>Los datos de los libros coinciden con sus fichas (títulos, autores, años, ISBN) y los autores aprueban la página de Libros.</li><li>El teaser se reproduce en celular y computadora y pesa menos de 4 MB.</li><li>Cambiar un texto en <code>content/</code> y hacer <code>git push</code> actualiza el sitio publicado sin otro paso.</li><li>Todos los <code><mark class="todo">TODO</mark></code> están resueltos o aceptados explícitamente antes de abrir al público.</li><li>Lighthouse móvil: 90 o más en rendimiento, accesibilidad y buenas prácticas.</li></ol>
+</main></body></html>

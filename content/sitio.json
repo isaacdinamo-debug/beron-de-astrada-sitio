@@ -1,0 +1,40 @@
+{
+  "nombre": "El héroe olvidado",
+  "indexar": false,
+  "bajada": "Genaro Berón de Astrada y la Corrientes que eligió",
+  "serie": "La decisión de Genaro",
+  "dominio": "https://elheroeolvidado.com.ar",
+  "dominioNota": "Dominio provisorio: todavía no está registrado (TODO).",
+  "descripcion": "La historia de Genaro Berón de Astrada, gobernador de Corrientes, contada con rigor y con emoción: libros, serie audiovisual y fuentes.",
+  "navegacion": [
+    { "titulo": "Inicio", "archivo": "index.html" },
+    { "titulo": "Quién fue Genaro", "archivo": "quien-fue-genaro.html" },
+    { "titulo": "Libros", "archivo": "libros.html" },
+    { "titulo": "El proyecto", "archivo": "el-proyecto.html" },
+    { "titulo": "Redes y contacto", "archivo": "redes-y-contacto.html" }
+  ],
+  "avisoIA": "Las imágenes de este sitio son ilustraciones a lápiz generadas con IA para la serie. No son documentos de archivo ni retratos de época.",
+  "enlaceHistoriaFiccion": "quien-fue-genaro.html#historia-y-ficcion",
+  "teaser": {
+    "video": "media/teaser-cap1.mp4",
+    "poster": "media/teaser-poster.jpg",
+    "titulo": "Teaser · Capítulo 1, «El hijo de la viuda»",
+    "duracion": "0:42",
+    "descripcion": "Animatic a lápiz, fragmento de apertura: el campo de Pago Largo el 31 de marzo de 1839, humo en el horizonte, Genaro a caballo junto a un compañero y la caída de su caballo. Es un boceto de trabajo, no el capítulo terminado.",
+    "subtitulos": "TODO"
+  },
+  "redes": [
+    { "nombre": "YouTube", "url": "TODO", "rol": "Donde van a vivir los capítulos, el detrás de escena y los Shorts." },
+    { "nombre": "Instagram", "url": "TODO", "rol": "Reels, carruseles de «historia y ficción» y novedades." },
+    { "nombre": "Facebook", "url": "TODO", "rol": "Estrenos, efemérides y la comunidad correntina." }
+  ],
+  "suscripcion": {
+    "servicio": "TODO",
+    "action": "TODO",
+    "texto": "Dejanos tu correo y te avisamos cuando se estrene cada capítulo. Un correo por estreno, nada más."
+  },
+  "contacto": {
+    "correo": "TODO",
+    "texto": "¿Sos docente, investigador, periodista o tenés un dato o una corrección? Escribinos."
+  }
+}

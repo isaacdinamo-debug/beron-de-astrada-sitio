@@ -1,0 +1,39 @@
+# Workflow DESACTIVADO a propósito: está fuera de .github/workflows/, así que
+# GitHub no lo ejecuta. Para activarlo, seguí docs/publicar.md (opción B):
+#   1. Copiá este archivo a .github/workflows/publicar.yml
+#   2. Cargá los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID en GitHub.
+# Con cada push a main reconstruye el sitio y lo publica en Cloudflare Pages.
+
+name: Publicar el sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Construir (sin dependencias)
+        run: node scripts/build.mjs
+
+      - name: Publicar en Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=el-heroe-olvidado --branch=main
