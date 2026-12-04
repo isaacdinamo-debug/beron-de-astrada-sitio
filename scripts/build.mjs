@@ -55,8 +55,16 @@ const piezas = {
   capitulos() {
     const s = serie;
     const caps = s.capitulos
-      .filter((c) => hay(c.video))
+      .filter((c) => hay(c.video) || hay(c.proximamente))
       .map((c) => {
+        if (!hay(c.video)) {
+          // Capítulo en preparación: número, «Próximamente» y una línea de qué trata.
+          return `<article class="capitulo capitulo-proximo" id="${escapar(c.id)}" aria-labelledby="${escapar(c.id)}-titulo">
+<p class="volanta">Capítulo ${c.numero}</p>
+<h2 id="${escapar(c.id)}-titulo">${hay(c.titulo) ? escapar(c.titulo) : 'Próximamente'}</h2>
+<p class="sinopsis">${hay(c.titulo) ? '<span class="etiqueta">Próximamente.</span> ' : ''}${escapar(c.proximamente)}</p>
+</article>`;
+        }
         // Los subtítulos ya vienen dentro de la imagen: la pista aparte queda apagada (sin «default»).
         const pista = hay(c.subtitulos)
           ? `\n  <track kind="subtitles" src="${c.subtitulos}" srclang="es" label="Español (texto aparte)">`
@@ -92,7 +100,7 @@ ${creditos ? `<section class="creditos" aria-labelledby="creditos-titulo"><h2 id
     // En el Inicio: el primer capítulo publicado, con acceso a la página de la serie.
     const c = serie.capitulos.find((x) => hay(x.video));
     if (!c) return '';
-    const total = serie.capitulos.filter((x) => hay(x.video)).length;
+    const total = serie.capitulos.length;
     return `<section class="destacado-serie" aria-labelledby="destacado-titulo">
 <p class="volanta">La serie · ${escapar(serie.version.toLowerCase())}</p>
 <h2 id="destacado-titulo">«${escapar(serie.titulo)}»</h2>
@@ -205,7 +213,7 @@ ${botones ? `<div class="botones">${botones}</div>` : ''}
     // {{figuras archivo.jpg|texto alternativo archivo2.jpg|texto}}
     const partes = [...arg.matchAll(/(\S+\.(?:jpg|png|webp))\|([^|]+?)(?=\s+\S+\.(?:jpg|png|webp)\||$)/g)];
     return `<div class="figuras">${partes
-      .map(([, archivo, alt]) => `<figure class="figura"><img src="img/${archivo}" alt="${escapar(alt.trim())}" loading="lazy" decoding="async" width="1000" height="566"><figcaption>Del storyboard del capítulo 2.</figcaption></figure>`)
+      .map(([, archivo, alt]) => `<figure class="figura"><img src="img/${archivo}" alt="${escapar(alt.trim())}" loading="lazy" decoding="async" width="1000" height="566"><figcaption>Del storyboard del capítulo 3.</figcaption></figure>`)
       .join('')}</div>`;
   },
 };

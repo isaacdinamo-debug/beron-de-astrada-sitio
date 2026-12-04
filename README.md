@@ -35,7 +35,7 @@ Para regenerar la versión HTML del brief después de editar el `.md`: `npm run 
 | `content/sitio.json` | Nombre, menú, redes, suscripción, contacto, teaser y enlace a «Historia y ficción». |
 | `content/libros.json` | Los dos tomos: fichas, sinopsis, tapas y enlaces de compra. |
 | `content/cronologia.json` | La línea de tiempo con la fuente y el estado de cada dato. |
-| `content/serie.json` | La serie «La decisión de Genaro»: presentación, créditos y un registro por capítulo (video, póster, subtítulos, sinopsis, «Historia y ficción»). Sumar un capítulo es agregar un registro. |
+| `content/serie.json` | La serie «La decisión de Genaro»: presentación, créditos y un registro por capítulo (video, póster, subtítulos, sinopsis, «Historia y ficción»). Sumar un capítulo es agregar un registro. La serie tiene cuatro capítulos: el 1 («El hijo de la viuda») y el 3 («Lo que se reclama») con video; el 2 y el 4 llevan `proximamente` (una línea de qué tratan) y se muestran como «Próximamente» hasta que tengan `video`. |
 | `public/` | Imágenes y video que se copian tal cual (`img/`, `media/`). |
 | `src/` | Estilos y el conversor de Markdown. |
 | `scripts/build.mjs` | El script que arma el sitio: lee `content/` y escribe `dist/`. |

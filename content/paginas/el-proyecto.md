@@ -23,10 +23,12 @@ Somos un proyecto correntino que nació de dos libros y de una pregunta: ¿por q
 
 ## La serie: «La decisión de Genaro»
 
-Una épica correntina contada como un thriller político, en capítulos cortos. Cada capítulo empieza como un storyboard dibujado a lápiz, con sus voces y su música, que nos deja ver cómo va a fluir la historia antes de la imagen final.
+Una épica correntina contada como un thriller político, en cuatro capítulos. Cada capítulo empieza como un storyboard dibujado a lápiz, con sus voces y su música, que nos deja ver cómo va a fluir la historia antes de la imagen final.
 
 - **Capítulo 1 · El hijo de la viuda.** Abre en Pago Largo y vuelve a la infancia de Genaro.
-- **Capítulo 2 · Lo que se reclama.** Una Corrientes sin dinero, una carta y una decisión.
+- **Capítulo 2.** Cómo el hijo de la viuda llega a gobernar Corrientes. Próximamente.
+- **Capítulo 3 · Lo que se reclama.** Una Corrientes sin dinero, una carta y una decisión.
+- **Capítulo 4.** El final. Próximamente.
 
 <p><a class="boton" href="la-serie.html">Ver los capítulos</a></p>
 

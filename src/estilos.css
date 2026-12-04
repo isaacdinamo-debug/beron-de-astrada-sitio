@@ -205,6 +205,10 @@ code { font-size: .9em; background: var(--papel-2); padding: 0 .25rem; }
 .capitulo + .capitulo { border-top: 1px solid var(--trazo); padding-top: 2.5rem; }
 .capitulo h2 { margin: .4rem 0 1rem; }
 .capitulo .volanta { margin-top: 0; }
+.capitulo-proximo { padding: 1.4rem 1.5rem; border: 1px dashed var(--trazo); background: #fff; }
+.capitulos .capitulo-proximo { border-top: 1px dashed var(--trazo); }
+.capitulo-proximo h2 { color: var(--grafito); margin-bottom: .5rem; }
+.capitulo-proximo .sinopsis { margin: 0; font-size: 1.15rem; }
 .video { margin: 0; }
 .video video, .destacado-poster img { width: 100%; aspect-ratio: 16 / 9; background: #111; border: 1px solid var(--grafito); }
 .video video::cue { font-family: var(--sans); background: rgba(0,0,0,.75); }

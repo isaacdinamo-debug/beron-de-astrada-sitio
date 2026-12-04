@@ -1,12 +1,21 @@
 {
   "titulo": "La decisión de Genaro",
-  "presentacion": "Una épica correntina contada como un thriller político, en capítulos cortos. Genaro Berón de Astrada pasa de ser «el hijo de la viuda» a gobernar una provincia ahogada por el puerto de Buenos Aires, y llega a una decisión que lo lleva hasta Pago Largo.",
+  "presentacion": "Una épica correntina contada como un thriller político, en cuatro capítulos. Genaro Berón de Astrada pasa de ser «el hijo de la viuda» a gobernar una provincia ahogada por el puerto de Buenos Aires, y llega a una decisión que lo lleva hasta Pago Largo.",
   "version": "Versión storyboard animado",
   "versionTexto": "Estos capítulos se ven en su versión storyboard animado: los dibujos a lápiz con los que armamos cada plano, ya con voces, música y subtítulos. Es la forma en que la serie fluye antes de la imagen final, y queremos compartirla desde ahora.",
   "creditos": [
-    ["Basada en", "los dos tomos de «El héroe olvidado», de Orlando Ramón Barboza (tomo 1) y Orlando Ramón Barboza, Edgar Alberto Aranda, Héctor Ezequiel Barboza, Orlando Gabriel Barboza y Alfonzo Nicolás Rubianes Gravier (tomo 2)"],
-    ["Guion, dibujos y montaje", "equipo de «El héroe olvidado»"],
-    ["Producción", "El héroe olvidado · Corrientes, Argentina"]
+    [
+      "Basada en",
+      "los dos tomos de «El héroe olvidado», de Orlando Ramón Barboza (tomo 1) y Orlando Ramón Barboza, Edgar Alberto Aranda, Héctor Ezequiel Barboza, Orlando Gabriel Barboza y Alfonzo Nicolás Rubianes Gravier (tomo 2)"
+    ],
+    [
+      "Guion, dibujos y montaje",
+      "equipo de «El héroe olvidado»"
+    ],
+    [
+      "Producción",
+      "El héroe olvidado · Corrientes, Argentina"
+    ]
   ],
   "capitulos": [
     {
@@ -28,18 +37,30 @@
     {
       "numero": 2,
       "id": "capitulo-2",
+      "titulo": "",
+      "proximamente": "Cómo el hijo de la viuda llega a gobernar Corrientes."
+    },
+    {
+      "numero": 3,
+      "id": "capitulo-3",
       "titulo": "Lo que se reclama",
       "duracion": "7:18",
-      "video": "media/cap2-lo-que-se-reclama.mp4",
-      "poster": "img/cap2-poster.jpg",
+      "video": "media/cap3-lo-que-se-reclama.mp4",
+      "poster": "img/cap3-poster.jpg",
       "posterAlt": "Dibujo a lápiz: Genaro escribe de noche, a la luz de una vela, junto a una pila de papeles.",
-      "subtitulos": "media/cap2-lo-que-se-reclama.vtt",
+      "subtitulos": "media/cap3-lo-que-se-reclama.vtt",
       "sinopsis": "Corrientes, 1838. Todo lo que la provincia vende tiene que pasar por la aduana de Buenos Aires, y la caja ya no alcanza para los sueldos. Genaro, ahora gobernador, todavía quiere pedir. Desde Santa Fe llega Manuel Leiva y Genaro le propone un remedio: un congreso y una constitución. Leiva se lo escribe a su gobernador, pero esa carta nunca llega a Santa Fe: termina en manos de Rosas. Sin aliados, Genaro decide que responda la Legislatura, en público y con el nombre de toda la provincia.",
       "historiaFiccion": [
         "Del tomo 2: el ahogo económico por el puerto de Buenos Aires, la misión de Leiva, la carta interceptada que llega a Rosas y la caída de Cullen. El libro atribuye la intercepción a gente de Juan Pablo López; otras cronologías, a Echagüe: por eso la partida no se identifica.",
         "La respuesta de la Legislatura del 1 de diciembre de 1838 se cuenta con una paráfrasis: los tomos no traen su texto.",
         "Recreación: los diálogos, la vendedora y el tesorero (personajes compuestos), la reunión con Ferré y el salón de Palermo, donde Rosas aparece solo de espaldas. Las lanzas del final anticipan la guerra; no son un hecho de 1838."
       ]
+    },
+    {
+      "numero": 4,
+      "id": "capitulo-4",
+      "titulo": "",
+      "proximamente": "El final."
     }
   ]
 }
